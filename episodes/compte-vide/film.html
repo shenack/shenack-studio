@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Animation : un réservoir de verre = le compte en banque. Le niveau d'eau raconte la trésorerie.
+const X=80,Y=700,Wd=400,H=500,ZERO=Y+330,PX=.066; // 1 € = .066 px au-dessus / en dessous de zéro
+episode({titre:'Tu fais du bénéfice,',bandeau:'mais ton compte est vide ?',punch:'Surveille aussi ton compte.',question:'Compte trop juste ? On en discute par mail :',note:'Exemple simplifié, hors taxes.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:628px;font-size:52px"></div>
+<svg id=cuve class=a style="left:0;top:0" width=1080 height=1360><defs><linearGradient id=eau x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#5DB4FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><linearGradient id=verre x1=0 x2=1><stop offset=0 stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset=".85" stop-color="#7CC4FF" stop-opacity=".12"/><stop offset=1 stop-color="#1035CB" stop-opacity=".25"/></linearGradient><clipPath id=cp><rect x=${X} y=${Y} width=${Wd} height=${H} rx=40 /></clipPath></defs>
+<ellipse cx=${X+Wd/2} cy=${Y+H+14} rx=220 ry=22 fill="#286EFF" opacity=".22"/><rect x=${X} y=${Y} width=${Wd} height=${H} rx=40 fill="#EAF6FF"/><g clip-path="url(#cp)"><path id=v2 fill="#8FD0FF" opacity=".7"/><path id=v1 fill="url(#eau)"/><g id=bul></g></g>
+<rect x=${X} y=${Y} width=${Wd} height=${H} rx=40 fill="url(#verre)" stroke="#1035CB" stroke-width=6 /><rect x=${X+26} y=${Y+34} width=16 height=190 rx=8 fill="#fff" opacity=".75"/>
+<line x1=${X-14} x2=${X+Wd+14} y1=${ZERO} y2=${ZERO} stroke="#02102E" stroke-width=5 stroke-dasharray="14 10"/><path id=jet fill="#3E92FF"/><g id=gouttes fill="#3E92FF"></g></svg>
+<div class=a id=zero style="left:506px;top:${ZERO-22}px;font-size:34px;font-weight:700">0 €</div>
+<div class=a id=solde style="left:${X}px;width:${Wd}px;top:${Y+150}px;text-align:center;font-size:72px;font-weight:800"></div>
+<div class=a id=nom style="left:540px;top:706px;font-size:34px;font-weight:500;color:#33466E">Ton compte en banque</div>
+<div class=a id=jour style="left:540px;top:752px;font-size:60px;font-weight:800;color:#02102E"></div>
+<div class="a l" id=e1 style="left:540px;top:846px;font-size:38px"></div><div class="a l" id=e1b style="left:540px;top:894px;font-size:46px;font-weight:800;color:#1035CB"></div>
+<div class="a l" id=e2 style="left:540px;top:1084px;font-size:38px"></div><div class="a l" id=e2b style="left:540px;top:1132px;font-size:46px;font-weight:800;color:#1035CB"></div>
+<div class="a c" id=c1 style="left:70px;top:1252px"></div><div class="a c" id=c2 style="left:70px;top:1310px"></div>`,
+init(){W('l1','Tu factures 5_000_€. Tes coûts : 3_500_€.');W('l2','Bénéfice : 1_500_€. Bravo !');W('c1','Demande 40_% d’acompte :');W('c2','ton compte ne passe plus sous zéro.');$('bul').innerHTML=Array.from({length:9},(_,i)=>`<circle r=${4+i%4*3} fill="#fff" opacity=".45"/>`).join('');$('gouttes').innerHTML='<circle r=11 /><circle r=8 /><circle r=13 />'.repeat(2)},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.4);
+ // solde : 2000, on paie 3500 (7,6 s), le client paie 5000 à J+60 (12,2 s) ; puis version avec acompte de 2000 dès le départ (15,4 s)
+ const a=io(P(t,7.6,1.1)),c=io(P(t,12.4,.9)),r=io(P(t,15.2,.8)),d=io(P(t,16.4,.7)),e=io(P(t,17.7,.9));
+ let s=2000-3500*a+5000*c;s=mix(s,2000,r);s+=2000*d-3500*e;
+ const lv=ZERO-s*PX,am=6+16*(beat(t,7.6,1.6)+beat(t,12.4,1.5)+beat(t,16.4,1.2)+beat(t,17.7,1.4))+30*Math.exp(-Math.max(0,t-1.6)*2.2)*(t>1.6?1:0),up=out(P(t,1.3,.9)),y0=mix(Y+H+30,lv,up);
+ const vague=(ph,k,dy)=>{let q=`M${X} ${Y+H+40}`;for(let x=0;x<=Wd;x+=10)q+=`L${X+x} ${y0+dy+Math.sin(x*.022+t*ph+k)*am+Math.sin(x*.047-t*ph*1.3)*am*.35}`;return q+`L${X+Wd} ${Y+H+40}Z`};
+ $('v1').setAttribute('d',vague(4.2,0,0));$('v2').setAttribute('d',vague(3.1,1.7,-12));const neg=0;
+ [...$('bul').children].forEach((b,i)=>{const k=(t*(.25+i*.03)+i*.37)%1,by=Y+H-k*(Y+H-y0);b.setAttribute('cx',X+40+(i*73)%(Wd-80)+Math.sin(t*2+i)*8);b.setAttribute('cy',by);b.setAttribute('opacity',by>y0+16?.45*Math.sin(Math.PI*k):0)});
+ const S=$('solde');S.textContent=euro(s);S.style.opacity=P(t,1.9,.3);S.style.color=s<0?'#1035CB':'#02102E';S.style.top=(Y+34)+'px';S.style.transform=`translateX(${s<-900&&t<9.6?Math.sin(t*55)*6*(1-P(t,8.7,.9)):0}px) scale(${1+beat(t,8.6,.5)*.14+beat(t,13.2,.5)*.1+beat(t,18.5,.5)*.12})`;
+ // jets d'eau : vidange en bas à droite, remplissage en haut
+ const vid=beat(t,7.6,1.1)+beat(t,17.7,.9),rem=beat(t,12.4,.95)+beat(t,16.4,.75);
+ $('jet').setAttribute('d',rem>.02?`M${X+Wd-120-16*rem} ${Y+4}h${32*rem}V${y0+10}h${-32*rem}Z`:'');
+ [...$('gouttes').children].forEach((g,i)=>{const k=(t*1.6+i/6)%1;g.setAttribute('cx',X+Wd+10+k*95);g.setAttribute('cy',Y+H-60+k*k*70);g.setAttribute('opacity',vid>.05?(1-k):0)});
+ $('zero').style.opacity=P(t,2,.3);$('nom').style.opacity=P(t,1.7,.3);
+ const j=t<11.3?1:t<15.1?Math.round(mix(1,60,io(P(t,11.3,1)))):1;$('jour').textContent='Jour '+j;$('jour').style.opacity=P(t,1.9,.3);$('jour').style.transform=`scale(${1+beat(t,12.2,.4)*.14+beat(t,15.1,.4)*.14})`;$('jour').style.transformOrigin='0 50%';
+ const L=(i,x,y)=>{if($(i).dataset.v!==x){$(i).dataset.v=x;$(i).textContent=x}$(i).style.opacity=y};
+ const p1=t<15.1;L('e1',p1?'Tu paies tes coûts':'Ton client verse 40 %',p1?P(t,7.3,.3):P(t,16.2,.3));L('e1b',p1?'− 3 500 €':'+ 2 000 €',p1?P(t,7.6,.3):P(t,16.4,.3));
+ L('e2',p1?'Ton client te paie':'Tu paies tes coûts',p1?P(t,12.1,.3):P(t,17.5,.3));L('e2b',p1?'+ 5 000 €':'− 3 500 €',p1?P(t,12.4,.3):P(t,17.7,.3));
+ txt('c1',t,18.6);txt('c2',t,19.1,.06);
+}});
+</script>

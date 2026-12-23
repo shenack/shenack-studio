@@ -1,0 +1,158 @@
+{
+ "erreur_08h00": [
+  {
+   "titre": "Ton meilleur client",
+   "bandeau": "est peut-être en train de te couler.",
+   "idee": "Grosse commande, paiement à 60 jours : combien d'argent tu avances"
+  },
+  {
+   "titre": "Tu offres une semaine de travail",
+   "bandeau": "tous les mois.",
+   "idee": "Devis gratuits refusés : heures jamais payées"
+  },
+  {
+   "titre": "Tu baisses tes prix",
+   "bandeau": "pour avoir plus de clients ?",
+   "idee": "Combien de ventes en plus il faut pour compenser"
+  },
+  {
+   "titre": "Ton concurrent est moins cher.",
+   "bandeau": "Laisse-le faire.",
+   "idee": "Même travail, prix bas : il lui faut deux fois plus de clients"
+  },
+  {
+   "titre": "Tu dis oui à tout le monde ?",
+   "bandeau": "Voilà ce que ça te coûte.",
+   "idee": "Petites demandes gratuites qui mangent la marge d'un chantier"
+  },
+  {
+   "titre": "Tu achètes en gros",
+   "bandeau": "parce que c'est moins cher ?",
+   "idee": "Stock qui dort : remise gagnée contre argent bloqué"
+  },
+  {
+   "titre": "Tu te paies",
+   "bandeau": "avec ce qui reste ?",
+   "idee": "Se payer en dernier : prévoir sa paie dans le prix"
+  },
+  {
+   "titre": "« Je m'en occupe demain. »",
+   "bandeau": "Cette phrase te coûte cher.",
+   "idee": "Factures envoyées 15 jours trop tard, encaissées 15 jours trop tard"
+  },
+  {
+   "titre": "Tu recrutes",
+   "bandeau": "parce que tu es débordé ?",
+   "idee": "Combien de ventes il faut pour couvrir un salaire (exemple, coût total annoncé comme hypothèse)"
+  },
+  {
+   "titre": "Tu n'as pas augmenté tes prix",
+   "bandeau": "depuis 3 ans ?",
+   "idee": "Coûts qui montent, prix fixe : la marge qui fond"
+  }
+ ],
+ "concept_12h30": [
+  {
+   "titre": "Combien dois-tu vendre",
+   "bandeau": "pour ne rien perdre ?",
+   "idee": "Seuil de rentabilité"
+  },
+  {
+   "titre": "Tu gagnes 5 000 €.",
+   "bandeau": "Non, tu les encaisses.",
+   "idee": "Différence entre chiffre d'affaires et ce qui reste"
+  },
+  {
+   "titre": "Ton compte est plein.",
+   "bandeau": "Cet argent n'est pas à toi.",
+   "idee": "Acomptes, TVA collectée et factures à payer déjà dans le compte"
+  },
+  {
+   "titre": "Une facture impayée",
+   "bandeau": "annule combien de ventes ?",
+   "idee": "Impayé de 500 € avec 20 % de marge : 2 500 € de ventes"
+  },
+  {
+   "titre": "Ton stock dort,",
+   "bandeau": "ton argent aussi.",
+   "idee": "Rotation du stock"
+  },
+  {
+   "titre": "Tu travailles plus,",
+   "bandeau": "tu gagnes pareil. Pourquoi ?",
+   "idee": "Coûts variables et marge unitaire trop faible"
+  },
+  {
+   "titre": "Paye-toi d'abord :",
+   "bandeau": "la règle des 3 enveloppes.",
+   "idee": "Répartir chaque encaissement : charges, réserve, rémunération (proportions données comme exemple)"
+  },
+  {
+   "titre": "Un mois sans vente :",
+   "bandeau": "tu tiens combien de jours ?",
+   "idee": "Trésorerie divisée par dépenses fixes quotidiennes"
+  },
+  {
+   "titre": "Ta machine s'use.",
+   "bandeau": "Qui paie la prochaine ?",
+   "idee": "Mettre de côté pour renouveler : l'amortissement expliqué"
+  },
+  {
+   "titre": "Un gros contrat",
+   "bandeau": "peut vider ton compte.",
+   "idee": "Besoin en fonds de roulement qui grossit avec les ventes"
+  }
+ ],
+ "cas_18h30": [
+  {
+   "titre": "Une coupe à 35 €.",
+   "bandeau": "Combien il lui reste ?",
+   "idee": "Coiffeuse à domicile : produits, trajet, temps"
+  },
+  {
+   "titre": "Un burger à 12 €,",
+   "bandeau": "livré par une application.",
+   "idee": "Commission présentée comme hypothèse de 30 %"
+  },
+  {
+   "titre": "Un gâteau d'anniversaire à 45 €.",
+   "bandeau": "Elle travaille à perte ?",
+   "idee": "Ingrédients, 5 heures de travail, emballage"
+  },
+  {
+   "titre": "Il fait 40 courses par semaine.",
+   "bandeau": "Et il ne gagne rien.",
+   "idee": "Livreur ou VTC : carburant, entretien, temps d'attente"
+  },
+  {
+   "titre": "Une robe achetée 20 €, vendue 40 €.",
+   "bandeau": "Double ? Pas vraiment.",
+   "idee": "Retours, invendus, frais d'envoi"
+  },
+  {
+   "titre": "Le photographe à 300 € le mariage.",
+   "bandeau": "Son vrai taux horaire.",
+   "idee": "Tournage, tri, retouche, trajets"
+  },
+  {
+   "titre": "Un café à 2 €.",
+   "bandeau": "Combien de tasses pour le loyer ?",
+   "idee": "Marge par tasse et loyer donné en exemple"
+  },
+  {
+   "titre": "Un chantier à 8 000 €.",
+   "bandeau": "L'artisan finit à découvert.",
+   "idee": "Achats payés avant, client qui paie à la fin"
+  },
+  {
+   "titre": "Son salon est complet.",
+   "bandeau": "Il est à découvert.",
+   "idee": "Prestations longues et peu chères contre courtes et rentables"
+  },
+  {
+   "titre": "Elle vend 100 bougies par mois.",
+   "bandeau": "Elle gagne 90 €.",
+   "idee": "Coût réel d'un produit fait main"
+  }
+ ]
+}
