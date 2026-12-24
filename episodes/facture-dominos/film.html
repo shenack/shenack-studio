@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+const SOL=1206,HT=236,LG=62,PAS=112,X0=74;
+episode({titre:'Une facture impayée',bandeau:'annule combien de ventes ?',punch:'Relance sans attendre.',question:'Des clients qui traînent ? On en parle par mail :',note:'Exemple simplifié, hors taxes.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a l" id=l2 style="left:70px;top:632px"></div><div class="a g" id=l3 style="left:70px;top:694px;font-size:50px"></div>
+<div class=a id=n1 style="left:70px;top:782px;font-size:72px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div><div class=a id=n2 style="left:70px;top:872px;font-size:38px;font-weight:500"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360><defs><linearGradient id=d1 x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#A9DBFF"/><stop offset=.5 stop-color="#4B9BFF"/><stop offset=1 stop-color="#1D49E8"/></linearGradient><linearGradient id=d0 x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#1D3FAE"/><stop offset=1 stop-color="#02102E"/></linearGradient><linearGradient id=mu x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#CBE8FF"/></linearGradient></defs>
+<ellipse cx=500 cy=${SOL+10} rx=450 ry=20 fill="#286EFF" opacity=".18"/><g id=dom></g><g id=mur><rect x=${X0+LG+8} y=${SOL-280} width=34 height=280 rx=12 fill="url(#mu)" stroke="#1035CB" stroke-width=6 /></g><line x1=56 x2=940 y1=${SOL} y2=${SOL} stroke="#1035CB" stroke-width=6 stroke-linecap=round /></svg>
+<div class=a id=rel style="left:712px;top:1010px;font-size:44px;font-weight:800;color:#1035CB;transform-origin:0 50%">Relance !</div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Un client ne te paie pas 500_€.');W('l2','Sur une vente de 500_€, tu gardes 100_€.');W('l3','Tu dois donc refaire…');W('c1','Relance dès le premier jour de retard :');W('c2','n’attends pas que tout tombe.');
+ let h='';for(let i=5;i>=0;i--)h+=`<g id=m${i}><rect x=${X0+i*PAS} y=${SOL-HT} width=${LG} height=${HT} rx=14 fill="url(#${i?'d1':'d0'})" stroke="#fff" stroke-width=4 /><rect x=${X0+i*PAS+10} y=${SOL-HT+14} width=8 height=${HT-60} rx=4 fill="#fff" opacity=".55"/><text transform="translate(${X0+i*PAS+LG/2+13} ${SOL-HT/2}) rotate(-90)" text-anchor=middle font-family=InterK font-weight=800 font-size=36 fill="#fff">${i?'Vente '+i:'Impayée'}</text></g>`;$('dom').innerHTML=h},
+scene(t){
+ txt('l1',t,2.5);txt('l2',t,4.7,.06);txt('l3',t,7.4);
+ // chute en chaîne à 9,2 s ; tout se relève à 15 s ; le mur arrête la deuxième chute à 17,3 s
+ const rel=io(P(t,14.9,.9));
+ for(let i=0;i<6;i++){const s=9.2+i*.42,u=cl((t-s)/.62),f=i==5?90:61;let ang=f*(u<1?u*u*(1.6-.6*u):1)*(1-rel);
+  if(i<5&&t>s+.62&&rel==0)ang-=Math.sin((t-s-.62)*22)*2.4*Math.exp(-(t-s-.62)*7);
+  if(i==0&&t>17.3){const v=cl((t-17.3)/.34),k=t-17.64;ang=5.2*v*v-(k>0?Math.sin(k*20)*2.2*Math.exp(-k*6):0)}
+  const a=t>1.3+i*.13?back(P(t,1.3+i*.13,.4)):0;
+  $('m'+i).setAttribute('transform',`rotate(${ang} ${X0+i*PAS+LG} ${SOL}) translate(0 ${SOL}) scale(1 ${Math.max(a,.001)}) translate(0 ${-SOL})`);$('m'+i).setAttribute('opacity',a>0?1:0)}
+ const nb=t<9.62?0:Math.min(5,Math.floor((t-9.62)/.42)+1),fin=t>14.7;
+ $('n1').style.opacity=P(t,9.5,.2)*(1-P(t,14.6,.3)*0);$('n1').textContent=nb<=1?nb+' vente':nb+' ventes';$('n1').style.transform=`scale(${1+[1,2,3,4,5].reduce((a,i)=>a+beat(t,9.62+(i-1)*.42,.3)*.12,0)+beat(t,12.2,.6)*.18})`;
+ $('n2').textContent=nb<5?`Rattrapé : ${nb*100} € sur 500 €`:'juste pour revenir à zéro.';$('n2').style.opacity=P(t,9.5,.2);
+ const m=chute(t,16.2,700);$('mur').setAttribute('transform',`translate(0 ${m.vu?m.y:-1400})`);$('mur').setAttribute('opacity',m.vu?1:0);pop('rel',t,16.75);
+ txt('c1',t,17.9,.07);txt('c2',t,19.1);
+}});
+</script>

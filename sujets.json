@@ -1,11 +1,6 @@
 {
  "erreur_08h00": [
   {
-   "titre": "Ton meilleur client",
-   "bandeau": "est peut-être en train de te couler.",
-   "idee": "Grosse commande, paiement à 60 jours : combien d'argent tu avances"
-  },
-  {
    "titre": "Tu offres une semaine de travail",
    "bandeau": "tous les mois.",
    "idee": "Devis gratuits refusés : heures jamais payées"
@@ -68,11 +63,6 @@
    "idee": "Acomptes, TVA collectée et factures à payer déjà dans le compte"
   },
   {
-   "titre": "Une facture impayée",
-   "bandeau": "annule combien de ventes ?",
-   "idee": "Impayé de 500 € avec 20 % de marge : 2 500 € de ventes"
-  },
-  {
    "titre": "Ton stock dort,",
    "bandeau": "ton argent aussi.",
    "idee": "Rotation du stock"
@@ -113,11 +103,6 @@
    "titre": "Un burger à 12 €,",
    "bandeau": "livré par une application.",
    "idee": "Commission présentée comme hypothèse de 30 %"
-  },
-  {
-   "titre": "Un gâteau d'anniversaire à 45 €.",
-   "bandeau": "Elle travaille à perte ?",
-   "idee": "Ingrédients, 5 heures de travail, emballage"
   },
   {
    "titre": "Il fait 40 courses par semaine.",

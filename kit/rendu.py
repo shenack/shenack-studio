@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from musique import musique
 d=os.path.abspath(sys.argv[1]);cfg=json.load(open(d+'/film.json'));D=cfg.get('duree',30.0);cta=cfg.get('cta',21.25);nom=os.path.basename(d)
 chrome=next((c for c in(shutil.which('google-chrome'),shutil.which('chromium')) if c),None)
-JS="""()=>{const r=[];document.querySelectorAll('.a,.bt,.w,svg text').forEach(e=>{const b=e.getBoundingClientRect();if(b.width<2||getComputedStyle(e).visibility=='hidden'||!e.textContent.trim())return;if(b.right>962||b.left<40||b.bottom>1530)r.push(e.textContent.trim().slice(0,40)+' droite='+Math.round(b.right)+' bas='+Math.round(b.bottom))});return r}"""
+JS="""()=>{const r=[];document.querySelectorAll('.a,.bt,.w,svg text').forEach(e=>{if(e.tagName=='svg')return;const b=e.getBoundingClientRect();if(b.width<2||getComputedStyle(e).visibility=='hidden'||!e.textContent.trim())return;if(b.right>962||b.left<40||b.bottom>1530)r.push(e.textContent.trim().slice(0,40)+' droite='+Math.round(b.right)+' bas='+Math.round(b.bottom))});return r}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox','--allow-file-access-from-files'],**({'executable_path':chrome} if chrome else {}));g=b.new_page(viewport={'width':1080,'height':1920});err=[]
     g.on('pageerror',lambda e:err.append(str(e)));g.goto('file://'+d+'/film.html');g.wait_for_function('window.pret',timeout=15000);g.wait_for_timeout(300)

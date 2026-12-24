@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+const CX=282,CY=950,R=196;
+const part=(a0,a1,r=R)=>{const f=a=>[CX+r*Math.cos(a),CY+r*Math.sin(a)],[x,y]=f(a0),[u,v]=f(a1);return `M${CX} ${CY}L${x} ${y}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${u} ${v}Z`};
+const D=Math.PI/180,S=[[-90,30,15],[30,70,5],[70,270,25]];// 15 € = 120°, 5 € = 40°, 25 € = 200°
+episode({titre:'Un gâteau à 45 €.',bandeau:'Elle gagne 5 € de l’heure.',punch:'Fais payer ton temps.',question:'Tu fixes tes prix au hasard ? Écris-moi par mail :',note:'Exemple simplifié, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:632px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360><defs><radialGradient id=g1 cx=.4 cy=.35><stop offset=0 stop-color="#CBEAFF"/><stop offset=.6 stop-color="#6DBBFF"/><stop offset=1 stop-color="#2F6FF2"/></radialGradient><radialGradient id=g2 cx=.4 cy=.35><stop offset=0 stop-color="#5DA8FF"/><stop offset=1 stop-color="#1035CB"/></radialGradient></defs>
+<ellipse cx=${CX} cy=${CY+226} rx=210 ry=20 fill="#286EFF" opacity=".2"/><circle id=ass cx=${CX} cy=${CY} r=226 fill="#fff" stroke="#BFE0FF" stroke-width=6 /><g id=gat></g>
+<g id=hor transform="translate(724 ${CY-52})"><circle r=140 fill="#fff" stroke="#1035CB" stroke-width=14 /><path id=sec fill="#8FD0FF" opacity=".65"/><g stroke="#02102E" stroke-width=8 stroke-linecap=round>${[...Array(12)].map((_,i)=>`<line y1=-116 y2=${i%3?-108:-98} transform="rotate(${i*30})"/>`).join('')}</g><line id=h1 y2=-62 stroke="#02102E" stroke-width=14 stroke-linecap=round /><line id=h2 y2=-96 stroke="#1035CB" stroke-width=9 stroke-linecap=round /><circle r=11 fill="#02102E"/></g></svg>
+<div class=a id=pr style="left:${CX-110}px;top:${CY-42}px;width:220px;height:84px;border-radius:42px;background:#fff;box-shadow:0 8px 18px rgba(16,53,203,.28);text-align:center;font-size:52px;font-weight:800;line-height:84px;color:#1035CB"></div>
+<div class=a id=hh style="left:584px;width:280px;top:${CY+104}px;text-align:center;font-size:36px;font-weight:700"></div>
+<div class=a id=r1 style="left:534px;width:380px;top:${CY+152}px;text-align:center;font-size:52px;font-weight:800;color:#1035CB"></div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Ingrédients : 15_€. Boîte et énergie : 5_€.');W('l2','Il lui reste 25_€.');W('c1','Pour 15_€ de l’heure, son prix : 95_€.');W('c2','Compte ton temps, pas que la farine.');
+ $('gat').innerHTML=S.map(([a,b,e],i)=>{const m=(a+b)/2*D;return `<g id=p${i}><path d="${part(a*D,b*D)}" fill="url(#${i==2?'g2':'g1'})" stroke="#fff" stroke-width=6 stroke-linejoin=round />${[...Array(Math.round((b-a)/20))].map((_,k)=>{const q=(a+10+k*20)*D;return `<circle cx=${CX+168*Math.cos(q)} cy=${CY+168*Math.sin(q)} r=13 fill="#fff" opacity=".92"/>`}).join('')}<text id=q${i} x=${i==2?CX-78:CX+122*Math.cos(m)} y=${i==2?CY-78:CY+122*Math.sin(m)+12} text-anchor=middle font-family=InterK font-weight=800 font-size=${i==1?26:36} fill="${i==2?'#fff':'#02102E'}">${e} €</text></g>`}).join('')},
+scene(t){
+ txt('l1',t,2.8,.08);txt('l2',t,6.6);
+ const g=t>1.2?back(P(t,1.2,.55)):0,ret=io(P(t,15.5,.8)),part_=[io(P(t,3.6,.8)),io(P(t,5.0,.8)),0];
+ $('ass').setAttribute('transform',`translate(${CX} ${CY}) scale(${out(P(t,1,.5))}) translate(${-CX} ${-CY})`);
+ S.forEach(([a,b],i)=>{const m=(a+b)/2*D,k=part_[i]*(1-ret),d=k*(i==1?300:360);const pr=i<2?beat(t,[3.3,4.7][i],.5)*16:beat(t,7,.6)*14;$('p'+i).setAttribute('transform',`translate(${CX+Math.cos(m)*(d+pr)} ${CY+Math.sin(m)*(d+pr)-k*60}) rotate(${k*60}) scale(${g*(1-k*.75)}) translate(${-CX} ${-CY})`);$('p'+i).setAttribute('opacity',1-P(k,.55,.45))});
+ // horloge : 5 heures défilent
+ const ho=t>8.1?back(P(t,8.1,.45)):0,h=5*io(P(t,8.8,3.0));$('hor').setAttribute('transform',`translate(724 ${CY-52}) scale(${Math.max(ho,.001)})`);$('hor').setAttribute('opacity',ho>0?1:0);
+ $('h1').setAttribute('transform',`rotate(${h*30})`);$('h2').setAttribute('transform',`rotate(${h*360})`);const q=h*30*D-Math.PI/2;$('sec').setAttribute('d',h>.02?`M0 0L0 -90A90 90 0 0 1 ${90*Math.cos(q)} ${90*Math.sin(q)}Z`:'');
+ $('hh').style.opacity=P(t,8.4,.3);$('hh').textContent=Math.max(0,Math.round(h))+(h<1.5?' heure':' heures')+' de travail';
+ const n=t<15.4?'= 5 €/heure':'= 15 €/heure';if($('r1').textContent!==n)$('r1').textContent=n;$('r1').style.opacity=t<15.4?P(t,12.2,.25):P(t,17.0,.3);$('r1').style.transform=`scale(${1+beat(t,12.2,.5)*.2+beat(t,17.1,.5)*.18})`;
+ const px=t<6?45-15*io(P(t,3.8,.6))-5*io(P(t,5.2,.6)):t<15.5?25:mix(45,95,io(P(t,15.9,.9)));$('pr').textContent=euro(px);$('q2').textContent=euro(t<15.5?25:mix(25,75,io(P(t,15.9,.9))));$('pr').style.transform=`scale(${(t>1.6?back(P(t,1.6,.4)):0)*(1+beat(t,6.8,.5)*.14+beat(t,16.6,.6)*.24)})`;
+ txt('c1',t,17.4,.07);txt('c2',t,18.9);
+}});
+</script>
