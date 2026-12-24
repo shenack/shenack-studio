@@ -37,8 +37,7 @@ Musique : changer la `graine`, caler les `sons` sur les gestes de l'image.
 
 ## Programmer dans Metricool
 Marque (blogId) 8287638, fuseau Europe/Paris, réseau tiktok seulement. Créneaux : 08:00 l'erreur ; 12:30 le concept ; 18:30 le cas concret.
-- Publications du 24 au 30 décembre 2026 : 1 par jour, à 12:30.
-- À partir du 31 décembre 2026 : 3 par jour, aux trois créneaux.
+- Depuis le 25 décembre 2026 (décision de Shenack) : 3 par jour, 7 jours sur 7, week-ends et jours fériés compris, aux trois créneaux.
 Remplir tous les créneaux vides de demain à J+3 inclus, le plus proche d'abord. Toujours lire getScheduledPosts avant de créer, pour ne jamais doubler un créneau. Ne jamais modifier ni supprimer une publication qui n'est pas dans `journal.json`. Si Shenack a supprimé ou déplacé un épisode, respecter son choix : ne pas le reprogrammer.
 info = {"autoPublish":true,"draft":false,"descendants":[],"firstCommentText":"","hasNotReadNotes":false,"media":["https://raw.githubusercontent.com/shenack/shenack-studio/videos/<fichier>.mp4"],"videoCoverMilliseconds":<moment le plus parlant>,"mediaAltText":[],"providers":[{"network":"tiktok"}],"publicationDate":{"dateTime":"AAAA-MM-JJTHH:MM:00","timezone":"Europe/Paris"},"shortener":false,"text":"<légende>","tiktokData":{"disableComment":false,"disableDuet":false,"disableStitch":false,"privacyOption":"PUBLIC_TO_EVERYONE","commercialContentThirdParty":false,"commercialContentOwnBrand":true,"title":"<accroche>","autoAddMusic":false}}
 Vérifier que la réponse contient une vidéo static.metricool.com et la bonne date.
