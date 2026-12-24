@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Montgolfière : l'altitude = la marge du chantier (400 € en haut, 0 € au sol). Chaque « oui » gratuit accroche un sac.
+const SOL=1206,HAUT=196,CX=322,T0=i=>7+i*1.05,BX=[0,-56,56,-112,112],L=['poser une étagère','changer une prise','refaire un joint','monter un meuble','repeindre la porte'];
+episode({titre:'Tu dis oui à tout ?',bandeau:'Voilà ce que ça te coûte.',punch:'Un oui a un prix.',question:'Du mal à dire non ? On en parle par mail :',note:'Exemple simplifié, hors taxes, heure de travail à 40 €.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:48px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=ba x1=0 x2=1><stop offset=0 stop-color="#8FD0FF"/><stop offset=.5 stop-color="#3E92FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><linearGradient id=sac x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#24459F"/><stop offset=1 stop-color="#02102E"/></linearGradient></defs>
+<g id=nu fill="#fff" opacity=".85"><path id=n0 d="M0 0a24 24 0 0 1 6 -46a34 34 0 0 1 64 -8a27 27 0 0 1 36 54Z"/><path id=n2 d="M0 0a18 18 0 0 1 5 -36a26 26 0 0 1 50 -6a21 21 0 0 1 27 42Z"/></g>
+<g id=ech stroke="#1035CB" stroke-width=5 stroke-linecap=round><line x1=70 x2=70 y1=${SOL-HAUT} y2=${SOL} />${[0,1,2,3,4].map(i=>`<line x1=70 x2=${i%2?84:94} y1=${SOL-HAUT*i/4} y2=${SOL-HAUT*i/4} />`).join('')}</g><g id=ecl font-size=26 font-weight=700 fill="#02102E"><text x=70 y=${SOL-HAUT-18}>400 €</text><text x=70 y=${SOL+34}>0 €</text></g><path id=cur d="M88 0L112 -13V13Z" fill="#1035CB"/>
+<line x1=56 x2=560 y1=${SOL} y2=${SOL} stroke="#1035CB" stroke-width=8 stroke-linecap=round /><ellipse id=om cy=${SOL+12} rx=110 ry=9 fill="#286EFF" opacity=".25"/>
+<g id=mo><path d="M-34 -138L-24 -100M34 -138L24 -100M0 -132V-100" stroke="#02102E" stroke-width=4 /><path d="M0 -306C64 -306 96 -262 92 -218C88 -180 52 -158 36 -134H-36C-52 -158 -88 -180 -92 -218C-96 -262 -64 -306 0 -306Z" fill="url(#ba)" stroke="#fff" stroke-width=5 /><path d="M0 -304C-40 -290 -44 -190 -14 -136M0 -304C40 -290 44 -190 14 -136" fill=none stroke="#fff" stroke-width=5 opacity=".75"/><rect x=-34 y=-102 width=68 height=36 rx=9 fill="#1035CB" stroke="#fff" stroke-width=4 /><rect x=-138 y=-68 width=276 height=8 rx=4 fill="#02102E" id=bar />
+${BX.map((x,i)=>`<g id=s${i}><path d="M${x} -62V-44" stroke="#02102E" stroke-width=4 /><path d="M${x-10} -46H${x+10}L${x+24} -14Q${x+25} 0 ${x+12} 0H${x-12}Q${x-25} 0 ${x-24} -14Z" fill="url(#sac)" stroke="#fff" stroke-width=3 stroke-linejoin=round /><text x=${x} y=-11 text-anchor=middle font-size=20 font-weight=800 fill="#fff">oui</text></g>`).join('')}</g></svg>
+<div class=a id=k1 style="left:572px;top:722px;font-size:34px;font-weight:500;color:#33466E">Ta marge</div><div class=a id=k2 style="left:572px;top:760px;font-size:84px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class=a id=k3 style="left:572px;top:880px;font-size:30px;font-weight:700">« Tu peux juste… »</div>
+${L.map((x,i)=>`<div class=a id=q${i} style="left:572px;top:${930+i*46}px;width:350px;font-size:28px;font-weight:500">${x}<span id=e${i} style="position:absolute;left:266px;font-weight:800;color:#1035CB;background:#DAEDFE"></span></div>`).join('')}
+<div class=a id=k4 style="left:572px;top:1166px;font-size:30px;font-weight:700"></div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Ce chantier te laisse 400_€ de marge.');W('l2','Puis arrivent 5 petits services.');W('c1','Dis oui, mais annonce le prix :');W('c2','« Pas de souci, ça fait 80_€. »')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.8);
+ const up=out(P(t,1.2,1.8)),re=io(P(t,16,1.6));let m=400;
+ for(let i=0;i<5;i++)m-=80*io(P(t,T0(i)+.35,.6));m=mix(m,400,re);
+ let alt=HAUT*m/400*up;const bob=Math.sin(t*1.7)*6*Math.min(1,alt/60);let sec=0;for(let i=0;i<5;i++){const u=t-T0(i)-.35;if(u>0)sec+=Math.sin(u*14)*7*Math.exp(-u*4)}
+ const y=SOL-Math.max(0,alt+bob-Math.abs(sec)*.4),rot=Math.sin(t*1.2)*2*Math.min(1,alt/50)+(re==0?sec*.5:0),hx=CX+Math.sin(t*.8)*8*Math.min(1,alt/60);
+ $('mo').setAttribute('transform',`translate(${hx} ${y}) rotate(${rot} 0 -200)`);$('mo').setAttribute('opacity',P(t,.9,.3));$('om').setAttribute('cx',hx);$('om').setAttribute('opacity',(.32-.2*alt/HAUT)*P(t,.9,.3));
+ for(let i=0;i<5;i++){const a=t>T0(i)?back(P(t,T0(i),.35)):0,f=P(t,15.7+i*.09,.7),e=$('s'+i);e.setAttribute('opacity',a>0?1-P(f,.6,.4):0);e.setAttribute('transform',`translate(${BX[i]*f*.35} ${(1-a)*-40+f*f*260}) rotate(${f*40*(BX[i]<0?-1:1)} ${BX[i]} -30)`)}
+ $('bar').setAttribute('opacity',P(t,6.7,.3)*(1-P(t,16.2,.4)));
+ $('n0').setAttribute('transform',`translate(${100+Math.sin(t*.25)*30} 800)`);$('n2').setAttribute('transform',`translate(${440-Math.sin(t*.3)*25} 1090)`);$('nu').setAttribute('opacity',.85*P(t,1.3,.5));
+ for(const q of ['ech','ecl'])$(q).setAttribute('opacity',P(t,1.8,.4));$('cur').setAttribute('transform',`translate(0 ${SOL-HAUT*m/400*up})`);$('cur').setAttribute('opacity',P(t,1.8,.4));
+ $('k1').style.opacity=$('k2').style.opacity=P(t,2.8,.3);$('k2').textContent=euro(m);$('k2').style.transform=`scale(${1+beat(t,12.2,.7)*.2+beat(t,17.4,.6)*.14+[0,1,2,3,4].reduce((a,i)=>a+beat(t,T0(i)+.4,.35)*.08,0)})`;
+ $('k3').style.opacity=P(t,6.4,.3);for(let i=0;i<5;i++){const o=out(P(t,T0(i)-.1,.4));$('q'+i).style.opacity=o;$('q'+i).style.transform=`translateX(${(1-o)*50}px)`;const g=t>16+i*.15,x=g?'+ 80 €':'− 80 €';if($('e'+i).textContent!==x)$('e'+i).textContent=x}
+ const x=t<16?'2 h offertes à chaque fois':'2 h payées à chaque fois';if($('k4').textContent!==x)$('k4').textContent=x;$('k4').style.fontSize='27px';$('k4').style.opacity=P(t,12.5,.3);
+ txt('c1',t,17.7,.07);txt('c2',t,18.8);
+}});
+</script>
