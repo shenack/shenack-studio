@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Un ruban de 35 € découpé aux ciseaux, puis la route : 45 min de route pour une coupe, ou pour trois
+const X=70,Y=748,H=96,RT=1106;
+const maison=(id,x,l)=>`<g id=${id}><path d="M${x} ${RT-4}V${RT-62}L${x+50} ${RT-100}L${x+100} ${RT-62}V${RT-4}Z" fill="#fff" stroke="#1035CB" stroke-width=6 stroke-linejoin=round /><text x=${x+50} y=${RT-28} text-anchor=middle font-size=25 font-weight=700 fill="#1035CB">${l}</text></g>`;
+episode({titre:'Une coupe à 35 €.',bandeau:'Combien il lui reste ?',punch:'La route aussi se paie.',question:'Tu te déplaces ? Parlons de tes prix par mail :',note:'Exemple simplifié, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<div class=a id=pr style="left:70px;top:702px;font-size:32px;font-weight:700"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=r1 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3E72FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><linearGradient id=r2 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#BFE3FF"/><stop offset=1 stop-color="#6DB8FF"/></linearGradient></defs>
+${[0,1,2].map(i=>`<g id=p${i}><rect id=q${i} y=${Y} height=${H} rx=10 fill="url(#${i?'r2':'r1'})" stroke="#fff" stroke-width=4 /><rect id=z${i} y=${Y+12} height=${H-24} rx=6 fill=none stroke="#fff" stroke-width=3 stroke-dasharray="9 8" opacity=".6"/></g>`).join('')}
+<text id=re y=${Y+66} text-anchor=middle font-size=54 font-weight=800 fill="#fff"></text>
+<g id=ci><g id=ca><path d="M-7 6L-15 -92Q0 -104 7 -84L9 6Z" fill="#fff" stroke="#02102E" stroke-width=5 stroke-linejoin=round /><circle cx=20 cy=44 r=22 fill=none stroke="#1035CB" stroke-width=13 /><path d="M4 4L12 24" stroke="#1035CB" stroke-width=13 /></g><g id=cb><path d="M7 6L15 -92Q0 -104 -7 -84L-9 6Z" fill="#fff" stroke="#02102E" stroke-width=5 stroke-linejoin=round /><circle cx=-20 cy=44 r=22 fill=none stroke="#1035CB" stroke-width=13 /><path d="M-4 4L-12 24" stroke="#1035CB" stroke-width=13 /></g><circle r=7 fill="#02102E"/></g>
+<g id=map><line x1=70 x2=930 y1=${RT} y2=${RT} stroke="#1035CB" stroke-width=8 stroke-linecap=round /><line x1=190 x2=540 y1=${RT} y2=${RT} stroke="#DAEDFE" stroke-width=3 stroke-dasharray="18 14"/>${maison('m0',76,'Elle')}${maison('m1',560,'coupe')}</g>${maison('m2',695,'coupe')}${maison('m3',830,'coupe')}
+<g id=car><rect x=-44 y=-42 width=88 height=30 rx=12 fill="#1035CB"/><path d="M-26 -40L-14 -62H16L30 -40Z" fill="#8FD0FF" stroke="#1035CB" stroke-width=6 stroke-linejoin=round /><circle cx=-24 cy=-10 r=11 fill="#02102E" stroke="#fff" stroke-width=4 /><circle cx=24 cy=-10 r=11 fill="#02102E" stroke="#fff" stroke-width=4 /></g></svg>
+<div class=a id=k1 style="top:856px;font-size:29px;font-weight:700;width:130px;text-align:center;line-height:1.25;white-space:pre-line"></div><div class=a id=k2 style="top:856px;font-size:29px;font-weight:700;width:130px;text-align:center;line-height:1.25;white-space:pre-line"></div><div class=a id=k0 style="left:70px;top:856px;font-size:34px;font-weight:700;color:#1035CB"></div>
+<div class=a id=ro style="left:205px;width:320px;text-align:center;top:988px;font-size:32px;font-weight:700">Aller-retour : 45 min</div>
+${[560,695,830].map((x,i)=>`<div class=a id=h${i} style="left:${x-10}px;width:120px;text-align:center;top:962px;font-size:30px;font-weight:700">45 min</div>`).join('')}
+<div class=a id=n1 style="left:70px;top:1150px;font-size:50px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Elle coiffe une cliente à domicile.');W('l2','Elle encaisse 35_€. Et après ?');W('c1','3 clientes dans la même rue :');W('c2','une route au lieu de trois.')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.3);
+ const ph=t>=15.1,g=ph?io(P(t,15.1,.9)):io(P(t,1.2,1)),c1=ph?1:out(P(t,6.15,.35)),c2=ph?1:out(P(t,7.65,.35)),k=ph?8:24,v=ph?[84,6,15]:[24,6,5];
+ const w=v.map(x=>x*k),x0=[X,X+w[0]+12*c2,X+w[0]+w[1]+12*c1+12*c2],vis=X+g*(840+24);
+ [0,1,2].forEach(i=>{const wi=!ph&&i==0?(t<6.15?840:t<7.65?720:576):w[i],cache=!ph&&(i==2&&t<6.15||i==1&&t<7.65),W2=cache?0:Math.max(0,Math.min(wi,vis-x0[i])),s=[0,7.65,6.15][i],u=t-s,sw=ph||!i?0:u>0?Math.sin(u*13)*9*Math.exp(-u*3):0;for(const q of ['q','z']){const e=$(q+i),m=q=='z'?10:0;e.setAttribute('x',x0[i]+m);e.setAttribute('width',Math.max(0,W2-2*m))}$('p'+i).setAttribute('opacity',W2>1?1:0);$('p'+i).setAttribute('transform',`rotate(${sw} ${x0[i]+w[i]/2} ${Y})`);
+  $('q'+i).setAttribute('fill',i&&(ph||t>s)?'url(#r2)':'url(#r1)')});
+ const re=$('re');re.setAttribute('x',X+(t<6.15?420:t<7.65?360:w[0]/2));re.textContent=ph?'84 €':t<6.15?'35 €':t<7.65?'30 €':'24 €';re.setAttribute('opacity',ph?P(t,15.7,.3):P(t,1.8,.3));
+ $('pr').textContent=ph?'3 coupes : 105 €':'1 coupe : 35 €';$('pr').style.opacity=ph?P(t,15.1,.3):P(t,4.6,.3);
+ const cap=(i,j,s,l)=>{const e=$(i);e.style.left=(x0[j]+w[j]/2-65-(ph&&j==1?22:0))+'px';if(e.textContent!==l)e.textContent=l;e.style.opacity=ph?P(t,15.7,.3):P(t,s,.3)};cap('k2',2,6.95,ph?'Produits\n− 15 €':'Produits\n− 5 €');cap('k1',1,8.3,'Route\n− 6 €');$('k0').textContent='Il lui reste '+(ph?84:24)+' €';$('k0').style.opacity=ph?P(t,15.7,.3):P(t,8.4,.3);
+ // ciseaux
+ const ar=back(P(t,5.4,.4)),fin=io(P(t,8.2,.4)),cx=mix(790,646,io(P(t,6.7,.6))),mord=beat(t,5.85,.6)+beat(t,7.35,.6),op=24-22*mord;
+ $('ci').setAttribute('opacity',t>5.4&&fin<1?1:0);$('ci').setAttribute('transform',`translate(${cx} ${mix(1200,Y+H+42,ar)-mord*26+fin*400})`);$('ca').setAttribute('transform',`rotate(${-op})`);$('cb').setAttribute('transform',`rotate(${op})`);
+ // carte
+ const M=P(t,8.6,.4);$('map').setAttribute('opacity',M);[['m2',15.9],['m3',16.2]].forEach(([m,s],i)=>{const z=t>s?back(P(t,s,.4)):0,x=[745,880][i];$(m).setAttribute('opacity',z>0?1:0);$(m).setAttribute('transform',`translate(${x} ${RT}) scale(${Math.max(z,.001)}) translate(${-x} ${-RT})`)});
+ let d=0,dir=1;if(!ph){d=io(P(t,9.2,1.1));if(t>11.3){d=1-io(P(t,11.3,1.1));dir=-1}}else{d=io(P(t,16.5,1.0));if(t>17.8){d=1-io(P(t,17.8,1));dir=-1}}
+ $('car').setAttribute('opacity',M);$('car').setAttribute('transform',`translate(${mix(232,500,d)} ${RT-4-Math.abs(Math.sin(t*16))*3*(d>0&&d<1)}) scale(${dir} 1)`);
+ $('ro').style.opacity=P(t,9.4,.3);$('h0').style.opacity=P(t,10.4,.3);$('h1').style.opacity=P(t,16.1,.3);$('h2').style.opacity=P(t,16.4,.3);
+ const m=ph?'84 € en 3 h = 28 € de l’heure':'24 € en 1 h 30 = 16 € de l’heure';if($('n1').textContent!==m)$('n1').textContent=m;$('n1').style.opacity=ph?P(t,17.2,.3):P(t,12.2,.3);$('n1').style.transform=`scale(${1+beat(t,12.4,.6)*.05+beat(t,17.3,.5)*.05})`;
+ txt('c1',t,18,.07);txt('c2',t,18.9,.06);
+}});
+</script>
