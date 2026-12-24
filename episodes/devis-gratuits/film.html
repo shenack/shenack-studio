@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// 10 devis ; 7 refusés se froissent en boules et éclatent chacun en 5 heures dans la semaine (5 jours x 7 h = 35 h)
+const SX=i=>62+i*89,SY=708,GX=62,GY=898,CW=164,CP=178,RH=34,REF=[0,2,3,5,6,8,9],T0=k=>7.2+k*.78;
+episode({titre:'Tu offres une semaine',bandeau:'de travail tous les mois.',punch:'Ton temps a un prix.',question:'Trop de devis pour rien ? Écris-moi par mail :',note:'Exemple simplifié, semaine de 35 heures.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360><defs><linearGradient id=h1 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#5DA8FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><linearGradient id=bo x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#8FD0FF"/></linearGradient></defs><g id=sem></g><g id=dev></g></svg>
+<div class=a id=n1 style="left:70px;top:1150px;font-size:56px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','10 devis par mois, 5 heures chacun.');W('l2','7 sont refusés.');W('c1','Avant ton devis, pose 3 questions :');W('c2','le budget, le délai, qui décide.');
+ let h='';for(let d=0;d<5;d++){h+=`<g id=j${d}><text x=${GX+d*CP+CW/2} y=${GY-14} text-anchor=middle font-family=InterK font-weight=700 font-size=30 fill="#02102E">${['Lun','Mar','Mer','Jeu','Ven'][d]}</text><rect x=${GX+d*CP-4} y=${GY} width=${CW} height=${RH*7+8} rx=16 fill="#fff" stroke="#8FD0FF" stroke-width=4 /></g>`}
+ for(let k=0;k<35;k++)h+=`<rect id=u${k} x=${GX+Math.floor(k/7)*CP+4} y=${GY+8+(k%7)*RH} width=${CW-16} height=${RH-6} rx=8 fill="url(#h1)"/>`;$('sem').innerHTML=h;
+ h='';for(let i=0;i<10;i++)h+=`<g id=s${i}><g id=f${i}><rect x=-37 y=-50 width=74 height=100 rx=10 fill="#fff" stroke="#1035CB" stroke-width=4 /><text y=-18 text-anchor=middle font-family=InterK font-weight=800 font-size=19 fill="#1035CB">DEVIS</text><path d="M-24 0H24M-24 14H24M-24 28H6" stroke="#8FD0FF" stroke-width=6 stroke-linecap=round /></g><g id=xx${i}><path d="M-22 -26L22 26M22 -26L-22 26" stroke="#02102E" stroke-width=11 stroke-linecap=round /></g><g id=v${i}><circle r=25 fill="#1035CB"/><path d="M-11 1L-3 10L12 -9" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-linejoin=round /></g><path id=bb${i} d="M-30 -8L-18 -28L4 -32L26 -20L33 4L22 26L-2 33L-24 24L-34 8Z M-18 -28L-4 -6L26 -20 M-4 -6L-24 24 M-4 -6L22 26" fill="url(#bo)" stroke="#1035CB" stroke-width=4 stroke-linejoin=round /></g>`;$('dev').innerHTML=h},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.9);
+ for(let d=0;d<5;d++)$('j'+d).setAttribute('opacity',P(t,1.9+d*.1,.3));
+ for(let i=0;i<10;i++){const k=REF.indexOf(i),a=t>1.2+i*.07?back(P(t,1.2+i*.07,.4)):0,x0=SX(i)+37,y0=SY+50;
+  if(k<0){$('bb'+i).setAttribute('opacity',0);$('xx'+i).setAttribute('opacity',0);const v=t>5.6?back(P(t,5.6,.4)):0;$('v'+i).setAttribute('transform',`translate(20 38) scale(${Math.max(v,.001)})`);$('s'+i).setAttribute('transform',`translate(${x0} ${y0}) scale(${Math.max(a,.001)})`);continue}
+  $('v'+i).setAttribute('opacity',0);const s=T0(k),cr=io(P(t,s,.22)),fl=P(t,s+.2,.46),cx=GX+Math.floor((k*5+2)/7)*CP+CW/2,cy=GY+30+((k*5+2)%7)*RH;
+  const x=mix(x0,cx,fl),y=mix(y0,cy,fl)-Math.sin(Math.PI*fl)*70,xx=t>5.5+k*.1?back(P(t,5.5+k*.1,.3)):0;
+  $('xx'+i).setAttribute('transform',`scale(${Math.max(xx,.001)})`);$('xx'+i).setAttribute('opacity',1-cr);$('f'+i).setAttribute('opacity',1-cr);$('bb'+i).setAttribute('opacity',cr);
+  $('s'+i).setAttribute('transform',`translate(${x} ${y}) rotate(${fl*300+Math.sin(t*50)*8*beat(t,s-.1,.3)}) scale(${Math.max(a*(1-.12*fl),.001)})`);$('s'+i).setAttribute('opacity',fl<1?1:0)}
+ let n=0;const lib=P(t,15.6,1.3);
+ for(let k=0;k<35;k++){const s=T0(Math.floor(k/5))+.64+(k%5)*.045,on=t>s?back(P(t,s,.28)):0,rk=34-k,off=rk<20?io(cl(lib*21.5-rk,0,1)):0,q=on*(1-off),r=$('u'+k),cx=GX+Math.floor(k/7)*CP+4+(CW-16)/2,cy=GY+8+(k%7)*RH+(RH-6)/2;if(t>s&&off<.5)n++;
+  r.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(q,.001)}) translate(${-cx} ${-cy})`);r.setAttribute('opacity',q>.01?1:0)}
+ const m=t<15.5?n+' heures jamais payées':'4 devis évités = 20 h retrouvées',N=$('n1');if(N.textContent!==m)N.textContent=m;N.style.opacity=P(t,7.7,.2);N.style.fontSize=t<15.5?'56px':'48px';N.style.transform=`scale(${1+beat(t,13,.6)*.16+beat(t,16.9,.5)*.08})`;
+ txt('c1',t,17.6,.07);txt('c2',t,18.9);
+}});
+</script>

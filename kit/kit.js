@@ -17,7 +17,7 @@ const pop=(id,t,s,fin=999)=>{const k=(t>s?back(P(t,s,.4)):0)*(1-io(P(t,fin,.25))
 // chute avec rebond : renvoie {y,sx,sy,vu}
 const chute=(t,s,h=1100)=>{const u0=t-s;let y=-1500,sx=1,sy=1;if(u0>0){if(u0<.4)y=-h*(1-(u0/.4)**2);else{const u=u0-.4;y=-46*Math.abs(Math.sin(u*8))*Math.exp(-u*5.5);const q=Math.exp(-u*9)*Math.cos(u*24)*.09;sx=1+q;sy=1-q}}return{y,sx,sy,vu:u0>0}};
 const euro=n=>(n<0?'− ':'')+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+$)/g,'\u202f')+' €';
-const fit=(id,max)=>{const e=$(id).querySelector('i')||$(id);let f=parseFloat(getComputedStyle($(id)).fontSize);while(e.scrollWidth>max&&f>20){f--;$(id).style.fontSize=f+'px'}};
+const fit=(id,max)=>{const e=id=='t1'?$(id):$(id).querySelector('i')||$(id);let f=parseFloat(getComputedStyle($(id)).fontSize);while(e.scrollWidth>max&&f>20){f--;$(id).style.fontSize=f+'px'}};
 const MAIL='contact@shenack-consulting.fr';
 function episode(o){
  document.body.insertAdjacentHTML('beforeend',`<img id=logo class=a src="${BASE}logo.png" style="left:60px;top:150px;width:552px">
