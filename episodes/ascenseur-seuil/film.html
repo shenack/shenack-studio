@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Ascenseur : les frais fixes t'envoient au 4e sous-sol, 10 ventes = 1 étage (300 €), le rez-de-chaussée = 0 €.
+const Z=880,E=80,GX=92,GW=214,HC=72,X=500;
+episode({titre:'Combien dois-tu vendre',bandeau:'pour ne rien perdre ?',punch:'Connais ton chiffre.',question:'Tu ne le connais pas ? On le calcule par mail :',note:'Exemple simplifié, hors taxes, avant ta propre rémunération.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=te x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#8FC6FF"/><stop offset=1 stop-color="#1B45D6"/></linearGradient><linearGradient id=ca x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#CFEAFF"/></linearGradient><clipPath id=cg><rect x=${GX} y=712 width=${GW} height=${Z+4*E-712+4} /></clipPath></defs>
+<g id=im><rect x=62 y=${Z} width=400 height=${4*E+10} rx=16 fill="url(#te)"/><rect x=${GX-10} y=712 width=${GW+20} height=${Z-712} rx=12 fill="#fff" stroke="#1035CB" stroke-width=6 /><rect x=${GX} y=${Z-4} width=${GW} height=${4*E+6} fill="#02102E"/><rect x=${GX} y=718 width=${GW} height=${Z-718} fill="#EAF6FF"/>
+${[1,0,-1,-2,-3,-4].map(n=>`<line x1=${GX} x2=${GX+GW} y1=${Z-n*E} y2=${Z-n*E} stroke="${n>0?'#8FD0FF':'#3E92FF'}" stroke-width=${n?3:8} opacity="${n?.6:1}"/>`).join('')}<line x1=62 x2=${GX} y1=${Z} y2=${Z} stroke="#1035CB" stroke-width=8 /><line x1=${GX+GW} x2=462 y1=${Z} y2=${Z} stroke="#1035CB" stroke-width=8 />
+${[1,0,-1,-2,-3,-4].map(n=>`<text x=${GX+GW+20} y=${Z-n*E-14} font-size=29 font-weight=800 fill="${n<0?'#fff':'#1035CB'}">${n>0?'+ ':n<0?'− ':''}${n==-4?'1\u202f200':Math.abs(n*300)} €</text>`).join('')}</g>
+<g clip-path="url(#cg)"><line id=cb x1=${GX+GW/2} x2=${GX+GW/2} y1=712 stroke="#8FD0FF" stroke-width=6 /><g id=cab><rect x=${GX+32} y=${-HC} width=150 height=${HC-4} rx=9 fill="url(#ca)" stroke="#1035CB" stroke-width=6 /><g id=per><circle cx=${GX+107} cy=-47 r=10 fill="#02102E"/><path d="M${GX+91} -8V-22Q${GX+91} -34 ${GX+107} -34T${GX+123} -22V-8Z" fill="#1035CB"/></g><rect id=p1 x=${GX+36} y=${-HC+4} height=${HC-12} fill="#6DB8FF"/><rect id=p2 y=${-HC+4} height=${HC-12} fill="#6DB8FF"/></g></g></svg>
+${[['Tu vends','50 €'],['Ça te coûte','20 €'],['Il reste par vente','30 €']].map(([a,b],i)=>`<div class=a id=r${i+5} style="left:${X}px;top:${716+i*48}px;width:430px;font-size:33px;font-weight:${i==2?800:500};color:${i==2?'#1035CB':'#02102E'}">${a}<span style="position:absolute;right:0;font-weight:800">${b}</span></div>`).join('')}
+<div class=a id=k1 style="left:${X}px;top:888px;font-size:32px;font-weight:500;color:#33466E">Ventes du mois</div><div class=a id=k2 style="left:${X}px;top:918px;font-size:112px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class=a id=k3 style="left:${X}px;top:1064px;font-size:34px;font-weight:700"></div><div class=a id=k4 style="left:${X}px;top:1132px;font-size:33px;font-weight:800;color:#1035CB;transform-origin:0 50%">1 200 € ÷ 30 € = 40 ventes</div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Loyer, assurance… 1_200_€ par mois.');W('l2','Tu démarres au 4e sous-sol.');W('c1','40 ventes : tu ne perds plus rien.');W('c2','À partir de la 41e, tu gagnes.')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,5.3);
+ $('im').setAttribute('opacity',P(t,1,.4));
+ let n=0;const F=[[9.4,.95],[10.7,.95],[12,.95],[14.7,1.0],[17.7,.9]];
+ if(t>4.3){const u=P(t,4.3,.62);n=-4*u*u;if(u>=1){const k=t-4.92;n=-4+Math.abs(Math.sin(k*9))*.5*Math.exp(-k*4)}}
+ let v=0;F.forEach(([s,d])=>{const q=io(P(t,s,d));n+=q;v+=10*q});v=Math.round(v);
+ const y=Z-n*E,ent=out(P(t,1.3,.7));$('cab').setAttribute('transform',`translate(${t>4&&t<4.3?Math.sin(t*70)*3:0} ${mix(700,y,ent)})`);$('cb').setAttribute('y2',mix(700,y,ent)-HC);$('cab').setAttribute('opacity',P(t,1.2,.2));
+ // portes : ouvertes au rez-de-chaussée (début et 40 ventes), fermées pendant la chute
+ const ou=io(P(t,2.2,.5))-io(P(t,3.6,.4))+io(P(t,15.9,.4)),w=69*(1-.86*ou);$('p1').setAttribute('width',w);$('p2').setAttribute('width',w);$('p2').setAttribute('x',GX+178-w);
+ [6.6,7.3,8.0].forEach((s,i)=>{const o=out(P(t,s,.4)),e=$('r'+(i+5));e.style.opacity=o;e.style.transform=`translateX(${(1-o)*-36}px)`});
+ $('k1').style.opacity=$('k2').style.opacity=P(t,8.8,.3);$('k2').textContent=v;$('k2').style.transform=`scale(${1+F.reduce((a,[s,d])=>a+beat(t,s+d-.1,.35)*.1,0)})`;
+ const s=v*30-1200,m=s<0?'Encore en perte : '+euro(s):s==0?'Ni perte, ni gain : 0 €':'Bénéfice : + '+euro(s);if($('k3').textContent!==m)$('k3').textContent=m;$('k3').style.opacity=P(t,9.0,.3);$('k3').style.color=s<0?'#02102E':'#1035CB';
+ $('k4').style.opacity=P(t,15.8,.3);$('k4').style.transform=`scale(${1+beat(t,15.9,.5)*.04})`;
+ txt('c1',t,16.3,.06);txt('c2',t,18.6,.07);
+}});
+</script>
