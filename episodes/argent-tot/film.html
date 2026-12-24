@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Deux pots : à gauche l'argent est planté tout de suite et pousse 12 mois ; à droite le pot reste vide, l'argent tombe au bout d'un an.
+const C=[272,724],SOL=1072,H=[{x:-1,y:.28},{x:1,y:.42},{x:-1,y:.56},{x:1,y:.7},{x:-1,y:.84}];
+const pot=i=>`<g id=po${i}><path d="M${C[i]-84} ${SOL-92}H${C[i]+84}L${C[i]+62} ${SOL}H${C[i]-62}Z" fill="url(#pt)" stroke="#fff" stroke-width=5 stroke-linejoin=round /><rect x=${C[i]-96} y=${SOL-118} width=192 height=34 rx=12 fill="#1035CB" stroke="#fff" stroke-width=5 /></g>`;
+const piece=(id,s,r)=>`<g id=${id}><circle r=${r} fill="url(#pc)" stroke="#1035CB" stroke-width=7 /><text y=${r*.23} text-anchor=middle font-size=${r*.62} font-weight=800 fill="#1035CB">${s}</text></g>`;
+episode({titre:'Un client te doit 1 000 €.',bandeau:'Aujourd’hui ou dans un an ?',punch:'Fais-toi payer tôt.',question:'Tes clients paient tard ? Parlons-en par mail :',note:'Exemple simplifié : 1 000 € investis te font gagner 100 € en un an.',
+html:`<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=pt x1=0 x2=1><stop offset=0 stop-color="#5DA8FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><radialGradient id=pc cx=.35 cy=.3><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#A9DBFF"/></radialGradient></defs>
+<line x1=498 x2=498 y1=590 y2=1110 stroke="#8FD0FF" stroke-width=5 stroke-linecap=round /><g id=pla><path id=tig fill=none stroke="#1035CB" stroke-width=13 stroke-linecap=round />${H.map((h,i)=>`<path id=fe${i} d="M0 0C${h.x*22} -44 ${h.x*78} -44 ${h.x*96} -12C${h.x*70} 14 ${h.x*24} 16 0 0Z" fill="#3E92FF" stroke="#fff" stroke-width=4 />`).join('')}</g>
+${piece('pg','1 000',66)}${piece('pd','1 000',66)}${pot(0)}${pot(1)}${piece('pp','+ 100',54)}</svg>
+${['Payé aujourd’hui','Payé dans un an'].map((x,i)=>`<div class=a id=h${i} style="left:${C[i]-210}px;width:420px;top:578px;text-align:center;font-size:42px;font-weight:700">${x}</div><div class=a id=m${i} style="left:${C[i]-210}px;width:420px;top:628px;text-align:center;font-size:76px;font-weight:800;color:#1035CB"></div><div class=a id=s${i} style="left:${C[i]-210}px;width:420px;top:1084px;text-align:center;font-size:36px;font-weight:700">${['Tu t’en sers.','Tu attends.'][i]}</div>`).join('')}
+<div class=a id=mo style="left:368px;width:260px;height:66px;top:1152px;border-radius:33px;background:#02102E;color:#fff;font-size:38px;font-weight:700;line-height:66px;text-align:center"></div>
+<div class=a id=k2 style="left:70px;top:1150px;font-size:54px;font-weight:800;color:#1035CB;transform-origin:0 50%">1 100 − 1 000 = 100 €</div>
+<div class="a c" id=q1 style="left:70px;top:1246px"></div><div class="a c" id=q2 style="left:70px;top:1306px"></div>`,
+init(){W('q1','Attendre t’a coûté 100_€.');W('q2','L’argent reçu tôt vaut plus.')},
+scene(t){
+ const an=P(t,6.6,5.4),g=an,bal=Math.sin(t*1.6)*9*g;
+ [0,1].forEach(i=>{const a=t>1.2+i*.2?back(P(t,1.2+i*.2,.45)):0;$('po'+i).setAttribute('transform',`translate(${C[i]} ${SOL}) scale(${Math.max(a,.001)}) translate(${-C[i]} ${-SOL})`);$('po'+i).setAttribute('opacity',a>0?1:0);$('h'+i).style.opacity=P(t,2.4+i*.5,.3);$('s'+i).style.opacity=P(t,5.4+i*.5,.3)});
+ // pièce de gauche plantée à 4 s, pièce de droite à 12,3 s
+ const tomb=(id,i,s)=>{const u=P(t,s,.5),y=mix(800,SOL-60,u*u),v=t>s-.5;$(id).setAttribute('transform',`translate(${C[i]} ${y}) scale(${v?back(P(t,s-.5,.35)):.001})`);$(id).setAttribute('opacity',v&&u<1?1:0)};tomb('pg',0,4.3);tomb('pd',1,12.9);
+ [0,1].forEach(i=>{const b=beat(t,i?13.35:4.75,.35);if(b)$('po'+i).setAttribute('transform',`translate(${C[i]} ${SOL}) scale(${1+b*.08} ${1-b*.1}) translate(${-C[i]} ${-SOL})`)});
+ const h=150*out(g),x=C[0],y=SOL-116,pt=k=>[x+bal*k*k,y-h*k];$('tig').setAttribute('d',`M${x} ${y+6}Q${x} ${y-h*.5} ${x+bal} ${y-h}`);$('pla').setAttribute('opacity',g>0?1:0);
+ H.forEach((q,i)=>{const z=g>q.y*.8?back(cl((g-q.y*.8)/.14)):0,[a,b]=pt(q.y*.92);$('fe'+i).setAttribute('transform',`translate(${a} ${b}) rotate(${Math.sin(t*2+i)*4}) scale(${Math.max(z,.001)*.66})`)});
+ const f=t>11.7?back(P(t,11.7,.5)):0;$('pp').setAttribute('transform',`translate(${x+bal} ${y-h+4}) scale(${Math.max(f,.001)*(1+beat(t,14.5,.6)*.14)})`);$('pp').setAttribute('opacity',f>0?1:0);
+ $('m0').textContent=euro(t<4.75?1000:1000+100*g);$('m0').style.opacity=P(t,3.5,.3);$('m0').style.transform=`scale(${1+beat(t,12,.6)*.13})`;$('m1').textContent=t<13.35?'0 €':'1 000 €';$('m1').style.opacity=P(t,4.9,.3);$('m1').style.transform=`scale(${1+beat(t,13.4,.5)*.13})`;
+ const m=Math.min(12,Math.floor(an*12)+1);$('mo').textContent='Mois '+m;$('mo').style.opacity=P(t,6.3,.3)*(1-P(t,14.1,.3));
+ $('k2').style.opacity=P(t,14.5,.3);$('k2').style.transform=`scale(${1+beat(t,14.7,.6)*.07})`;
+ txt('q1',t,16,.08);txt('q2',t,17.6,.08);
+}});
+</script>
