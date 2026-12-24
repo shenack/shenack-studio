@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Balance à plateaux : 10 000 € payés aujourd'hui contre trois sacs de 4 000 €. Les sacs se dégonflent à leur valeur d'aujourd'hui, la balance bascule.
+const CX=498,CY=850,BR=258,VA=[3636,3306,3005],T0=i=>10.4+i*1.05;
+episode({titre:'Machine à 10 000 € :',bandeau:'bonne ou mauvaise affaire ?',punch:'Calcule avant d’acheter.',question:'Un achat en vue ? On le chiffre par mail :',note:'La VAN, épisode 2/3. Exemple : ton argent te rapporte 10 % par an.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:48px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=mb x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#3E72FF"/><stop offset=1 stop-color="#0A2494"/></linearGradient><linearGradient id=sg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#BFE3FF"/><stop offset=1 stop-color="#3E92FF"/></linearGradient></defs>
+<g id=pied><path d="M${CX-9} ${CY}H${CX+9}L${CX+15} 1120H${CX-15}Z" fill="#1035CB"/><rect x=${CX-85} y=1112 width=170 height=22 rx=11 fill="#1035CB"/></g>
+<g id=flo><rect x=${CX-BR} y=${CY-9} width=${BR*2} height=18 rx=9 fill="#02102E"/></g><circle id=axe cx=${CX} cy=${CY} r=20 fill="#fff" stroke="#1035CB" stroke-width=8 />
+${[0,1].map(i=>`<g id=pl${i}><path d="M0 0L-128 186M0 0L128 186" stroke="#1035CB" stroke-width=4 /><path d="M-150 186H150Q130 218 80 218H-80Q-130 218 -150 186Z" fill="#fff" stroke="#1035CB" stroke-width=6 stroke-linejoin=round />${i?[0,1,2].map(k=>`<g id=sa${k}><path d="M-13 -78H13L20 -62Q46 -42 44 -14Q42 0 26 0H-26Q-42 0 -44 -14Q-46 -42 -20 -62Z" fill="url(#sg)" stroke="#fff" stroke-width=4 stroke-linejoin=round /><path d="M-19 -62H19" stroke="#1035CB" stroke-width=6 stroke-linecap=round /><text id=sv${k} y=-20 text-anchor=middle font-size=27 font-weight=800 fill="#02102E"></text></g>`).join(''):`<g id=mac><rect x=-92 y=72 width=184 height=110 rx=16 fill="url(#mb)" stroke="#fff" stroke-width=5 /><circle cx=-58 cy=101 r=11 fill="#8FD0FF"/><rect x=-36 y=93 width=108 height=16 rx=8 fill="#8FD0FF" opacity=".7"/><text y=160 text-anchor=middle font-size=38 font-weight=800 fill="#fff">10 000 €</text></g>`}</g>`).join('')}</svg>
+<div class=a id=g1 style="left:90px;width:300px;top:706px;text-align:center;font-size:30px;font-weight:700">Tu paies aujourd’hui</div><div class=a id=g2 style="left:90px;width:300px;top:742px;text-align:center;font-size:48px;font-weight:800;color:#1035CB">10 000 €</div>
+<div class=a id=d1 style="left:560px;width:370px;top:706px;text-align:center;font-size:30px;font-weight:700"></div><div class=a id=d2 style="left:560px;width:370px;top:742px;text-align:center;font-size:48px;font-weight:800;color:#1035CB"></div>
+<div class=a id=k2 style="left:70px;top:1164px;font-size:46px;font-weight:800;color:#1035CB;transform-origin:0 50%">9 947 − 10 000 = − 53 €</div>
+<div class="a c" id=q1 style="left:70px;top:1246px"></div><div class="a c" id=q2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Elle te rapporte 4_000_€ par an, 3 ans.');W('l2','12_000_€ contre 10_000_€. Super ?');W('q1','C’est la VAN : valeur actuelle nette.');W('q2','Sous zéro, garde ton argent.')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,6.6,.07);
+ // inclinaison : + = penche à droite (les gains pèsent plus)
+ const m=t>1.6?io(P(t,1.75,.4)):0,osc=(s,a)=>t>s?a*Math.sin((t-s)*5)*Math.exp(-(t-s)*1.6):0;let an=-13*m+osc(2.1,-3);
+ [0,1,2].forEach(k=>an+=(k==2?9:6)*io(P(t,4.35+k*.65,.45)));an+=osc(6,3);
+ an+=-[2.4,3.2,7.4].reduce((s,d,k)=>s+d*io(P(t,T0(k)+.1,.75)),0)+osc(13.4,-2.2);
+ const r=an*Math.PI/180,vis=P(t,1,.4);for(const q of ['pied','flo','axe'])$(q).setAttribute('opacity',vis);$('flo').setAttribute('transform',`rotate(${an} ${CX} ${CY})`);
+ [-1,1].forEach((s,i)=>{$('pl'+i).setAttribute('transform',`translate(${CX+s*BR*Math.cos(r)} ${CY+s*BR*Math.sin(r)}) rotate(${Math.sin(t*2+i)*1.2})`);$('pl'+i).setAttribute('opacity',vis)});
+ const cm=chute(t,1.4,500);$('mac').setAttribute('transform',`translate(0 ${cm.vu?cm.y:-900})`);$('mac').setAttribute('opacity',cm.vu?P(t,1.55,.15):0);
+ let tot=0;[0,1,2].forEach(k=>{const s=4+k*.65,c=chute(t,s,420),d=io(P(t,T0(k),.8)),e=mix(1,[.95,.89,.83][k],d),v=mix(4000,VA[k],d),w=Math.sin(t*38)*3*beat(t,T0(k),.8);if(t>s+.3)tot+=v;
+  $('sa'+k).setAttribute('transform',`translate(${(k-1)*92+w} ${182+(c.vu?c.y:-900)}) scale(${e*c.sx} ${e*c.sy})`);$('sa'+k).setAttribute('opacity',c.vu?P(t,s+.15,.12):0);$('sv'+k).textContent=euro(v).replace(' €','')});
+ $('g1').style.opacity=$('g2').style.opacity=P(t,2.2,.3);const ap=t>10.2,x=ap?'En euros d’aujourd’hui':'Tu reçois en 3 ans';if($('d1').textContent!==x)$('d1').textContent=x;$('d1').style.opacity=ap?P(t,10.2,.3):P(t,4.1,.3);$('d2').textContent=euro(tot);$('d2').style.opacity=P(t,4.3,.2);$('d2').style.transform=`scale(${1+beat(t,5.8,.5)*.12+beat(t,13.4,.6)*.16})`;
+ $('k2').style.opacity=P(t,14.7,.3);$('k2').style.transform=`scale(${1+beat(t,14.9,.6)*.08})`;
+ txt('q1',t,16.6,.08);txt('q2',t,18,.08);
+}});
+</script>

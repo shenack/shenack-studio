@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Course de deux fusées : départ à - 10 000 €, ligne « remboursé » à 0 €. Chaque année pousse la fusée de ce que le gain vaut aujourd'hui.
+const X0=130,PX=.0535,G=[[9000,4000,2000],[2000,4000,9000]],CU=[[-10000,-1818,1488,2990],[-10000,-8182,-4876,1886]],YR=[806,1018],T0=[7.6,9.9,12.2],LIG=X0+10000*PX;
+episode({titre:'Deux projets à 10 000 €.',bandeau:'Lequel choisir ?',punch:'Compare les VAN.',question:'Deux projets en tête ? Parlons-en par mail :',note:'La VAN, épisode 3/3. Exemple : ton argent te rapporte 10 % par an.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:48px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=fu0 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#5DA8FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient><linearGradient id=fu1 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#8FD0FF"/></linearGradient></defs>
+<g id=pi>${YR.map(y=>`<rect x=62 y=${y-42} width=872 height=84 rx=42 fill="#fff" opacity=".75"/>`).join('')}${YR.map(y=>`<line x1=${LIG} x2=${LIG} y1=${y-42} y2=${y+42} stroke="#02102E" stroke-width=6 stroke-dasharray="14 9"/>`).join("")}</g>
+${[0,1].map(i=>`<g id=fz${i}><path id=fe${i} fill="#8FD0FF" stroke="#3E92FF" stroke-width=3 /><path d="M-40 -14L-58 -34H-34L-14 -20ZM-40 14L-58 34H-34L-14 20Z" fill="#02102E"/><path d="M-44 -20H12Q44 -16 58 0Q44 16 12 20H-44Z" fill="url(#fu${i})" stroke="#1035CB" stroke-width=5 stroke-linejoin=round /><circle cx=14 r=9 fill="${i?'#1035CB':'#fff'}"/><text x=-17 y=9 text-anchor=middle font-size=26 font-weight=800 fill="${i?'#1035CB':'#fff'}">${'AB'[i]}</text></g>`).join('')}</svg>
+${[0,1].map(i=>`<div class=a id=no${i} style="left:70px;top:${[712,924][i]}px;font-size:34px;font-weight:800">Projet ${'AB'[i]}</div>${G[i].map((g,k)=>`<div class=a id=ch${i}${k} style="left:${268+k*224}px;top:${[710,922][i]}px;width:212px;height:44px;border-radius:22px;font-size:26px;font-weight:700;line-height:44px;text-align:center">An ${k+1} : ${euro(g)}</div>`).join('')}<div class=a id=va${i} style="left:100px;top:${YR[i]-30}px;font-size:44px;font-weight:800;color:#1035CB;transform-origin:0 50%;line-height:60px">VAN : ${euro(CU[i][3])}</div>`).join('')}
+<div class=a id=re style="left:${LIG-150}px;width:300px;top:1078px;text-align:center;font-size:28px;font-weight:700">10 000 € remboursés</div>
+<div class=a id=k2 style="left:70px;top:1156px;font-size:46px;font-weight:800;color:#1035CB;transform-origin:0 50%">A vaut 1 104 € de plus aujourd’hui.</div>
+<div class="a c" id=q1 style="left:70px;top:1246px"></div><div class="a c" id=q2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Les deux te rapportent 15_000_€ en 3 ans.');W('l2','Mais pas au même moment.');W('q1','Même total, mais A te paie plus tôt.');W('q2','Choisis la plus grande VAN.')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.8,.08);$('pi').setAttribute('opacity',P(t,1,.4));$('re').style.opacity=P(t,6.4,.3);
+ [0,1].forEach(i=>{let v=-10000,vit=0;T0.forEach((s,k)=>{v+=(CU[i][k+1]-CU[i][k])*io(P(t,s,1.5));vit+=beat(t,s,1.5)*(CU[i][k+1]-CU[i][k])/8000});
+  const en=out(P(t,1.2+i*.2,.8)),x=mix(-120,X0+(v+10000)*PX,en),y=YR[i]+Math.sin(t*3+i*2)*3+(vit>.05?Math.sin(t*46)*2*vit:0);$('fz'+i).setAttribute('transform',`translate(${x} ${y})`);
+  const L=14+Math.abs(Math.sin(t*21+i))*6+vit*95;$('fe'+i).setAttribute('d',`M-46 -13Q${-46-L*.6} -11 ${-46-L} 0Q${-46-L*.6} 11 -46 13Z`);
+  $('no'+i).style.opacity=P(t,1.9+i*.2,.3);
+  G[i].forEach((g,k)=>{const c=$(`ch${i}${k}`),s=t>4.9+k*.35?back(P(t,4.9+k*.35,.35)):0,on=t>=T0[k];c.style.transform=`scale(${s*(1+beat(t,T0[k],.45)*.1)})`;c.style.background=on?'#1035CB':'#fff';c.style.color=on?'#fff':'#02102E'});
+  $('va'+i).style.opacity=P(t,14.2+i*.5,.3);$('va'+i).style.transform=`scale(${1+beat(t,14.3+i*.5,.5)*.12+(i?0:beat(t,16,.6)*.12)})`});
+ $('k2').style.opacity=P(t,15.7,.3);$('k2').style.transform=`scale(${1+beat(t,15.9,.6)*.07})`;
+ txt('q1',t,17,.07);txt('q2',t,18.7,.08);
+}});
+</script>

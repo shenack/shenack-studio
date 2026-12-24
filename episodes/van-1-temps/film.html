@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Quatre billets de 100 € côte à côte ; trois partent au loin sur la route du temps et rapetissent, puis se retournent : leur valeur d'aujourd'hui.
+const D=[[178,1024,.86],[466,948,.68],[668,868,.52],[846,800,.4]],V=['100 €','91 €','83 €','75 €'],N=['Aujourd’hui','Dans 1 an','Dans 2 ans','Dans 3 ans'];
+episode({titre:'100 € aujourd’hui',bandeau:'ou 100 € dans un an ?',punch:'Le temps a un prix.',question:'Un projet à chiffrer ? On en parle par mail :',note:'La VAN, épisode 1/3. Exemple : ton argent te rapporte 10 % par an.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:48px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><linearGradient id=ro x1=0 y1=1 x2=1 y2=0><stop offset=0 stop-color="#8FD0FF"/><stop offset=1 stop-color="#DAEDFE"/></linearGradient><linearGradient id=bi x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#CBE8FF"/></linearGradient><linearGradient id=bv x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#3E72FF"/><stop offset=1 stop-color="#1035CB"/></linearGradient></defs>
+<g id=rte><path d="M56 1150H470L925 760H905Z" fill="url(#ro)"/><path id=tir d="M263 1150L915 760" stroke="#fff" stroke-width=7 stroke-dasharray="26 22" fill=none /></g>
+${[3,2,1,0].map(i=>`<g id=n${i+5}><rect x=-140 y=-72 width=280 height=144 rx=18 fill="url(#bi)" stroke="#1035CB" stroke-width=7 id=f${i+5} /><rect x=-122 y=-55 width=244 height=110 rx=10 fill=none stroke-width=3 stroke="#8FD0FF" /><text id=v${i+5} y=25 text-anchor=middle font-size=72 font-weight=800 fill="#1035CB"></text></g>`).join('')}</svg>
+${N.map((x,i)=>`<div class=a id=c${i+5} style="width:200px;text-align:center;font-size:${[32,30,28,26][i]}px;font-weight:700">${x}</div>`).join('')}
+<div class=a id=k1 style="left:70px;top:724px;font-size:33px;font-weight:700;line-height:1.35"></div>
+<div class=a id=k2 style="left:70px;top:1160px;font-size:44px;font-weight:800;color:#1035CB;transform-origin:0 50%">100 € dans un an ≈ 91 € aujourd’hui</div>
+<div class="a c" id=q1 style="left:70px;top:1246px"></div><div class="a c" id=q2 style="left:70px;top:1306px"></div>`,
+init(){W('l1','Tu mets 100_€ dans ton activité.');W('l2','Un an après, tu as 110_€.');W('q1','Plus l’argent arrive tard,');W('q2','moins il vaut pour toi aujourd’hui.')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.2,.08);
+ const part=i=>io(P(t,6.8+i*.25,1.5));$('rte').setAttribute('opacity',P(t,6.4,.6));$('tir').setAttribute('stroke-dashoffset',t*14);
+ D.forEach(([x,y,s],i)=>{const a=t>1.2+i*.15?back(P(t,1.2+i*.15,.4)):0,k=part(i),x0=160+i*224,y0=900,sx=mix(.74,s,k),px=mix(x0,x,k),py=mix(y0,y,k)-Math.sin(Math.PI*k)*30+Math.sin(t*1.8+i)*3;
+  const fs=11+i*.9,f=i?P(t,fs,.5):0,fl=Math.abs(Math.cos(Math.PI*f)),re=f>=.5;
+  $('n'+(i+5)).setAttribute('transform',`translate(${px} ${py}) scale(${Math.max(.001,a*sx*Math.max(fl,.03))} ${Math.max(.001,a*sx*(1+beat(t,fs+.4,.4)*.14))})`);$('n'+(i+5)).setAttribute('opacity',a>0?1:0);
+  $('f'+(i+5)).setAttribute('fill',re?'url(#bv)':'url(#bi)');$('v'+(i+5)).setAttribute('fill',re?'#fff':'#1035CB');$('v'+(i+5)).textContent=re?V[i]:'100 €';
+  const c=$('c'+(i+5));c.style.left=(px-100)+'px';c.style.top=(py+72*sx+8)+'px';c.style.opacity=P(t,2+i*.15,.3)});
+ const m=t<10.6?'Même billet,\nmais plus loin.':'Ce qu’il vaut\naujourd’hui :';$('k1').style.whiteSpace='pre-line';if($('k1').textContent!==m)$('k1').textContent=m;$('k1').style.opacity=t<10.6?P(t,8.6,.3)*(1-P(t,10.3,.3)):P(t,10.7,.3);
+ $('k2').style.opacity=P(t,14.6,.3);$('k2').style.transform=`scale(${1+beat(t,14.8,.6)*.05})`;
+ txt('q1',t,16.6,.08);txt('q2',t,17.7,.08);
+}});
+</script>
