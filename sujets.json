@@ -11,11 +11,6 @@
    "idee": "Même travail, prix bas : il lui faut deux fois plus de clients"
   },
   {
-   "titre": "Tu te paies",
-   "bandeau": "avec ce qui reste ?",
-   "idee": "Se payer en dernier : prévoir sa paie dans le prix"
-  },
-  {
    "titre": "« Je m'en occupe demain. »",
    "bandeau": "Cette phrase te coûte cher.",
    "idee": "Factures envoyées 15 jours trop tard, encaissées 15 jours trop tard"
@@ -32,11 +27,6 @@
   }
  ],
  "concept_12h30": [
-  {
-   "titre": "Tu gagnes 5 000 €.",
-   "bandeau": "Non, tu les encaisses.",
-   "idee": "Différence entre chiffre d'affaires et ce qui reste"
-  },
   {
    "titre": "Ton compte est plein.",
    "bandeau": "Cet argent n'est pas à toi.",
@@ -83,11 +73,6 @@
    "titre": "Une robe achetée 20 €, vendue 40 €.",
    "bandeau": "Double ? Pas vraiment.",
    "idee": "Retours, invendus, frais d'envoi"
-  },
-  {
-   "titre": "Le photographe à 300 € le mariage.",
-   "bandeau": "Son vrai taux horaire.",
-   "idee": "Tournage, tri, retouche, trajets"
   },
   {
    "titre": "Un café à 2 €.",

@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// File d'attente devant la caisse : 1 pièce = 100 €. Chacun se sert, tu passes dernier. Puis tu sautes en tête de file et la caisse est prévue pour toi.
+const SX=i=>132+i*177,SOL=1146,NOMS=['Loyer','Matériel','Logiciels','Imprévus','Toi'],COL=['#3E92FF','#5DB4FF','#3E92FF','#5DB4FF','#1035CB'];
+const A1=[[0,9,5],[1,11,6.2],[2,3,7.4],[3,5,8.3],[4,2,10.2]],A2=[[4,12,15.3],[0,9,16.3],[1,11,17],[2,3,17.7],[3,5,18.2]];
+const plan=A=>A.flatMap(([q,n,s])=>Array.from({length:n},(_,j)=>({q,s:s+j*.05}))),C1=plan(A1),C2=plan(A2),RET=13;
+episode({titre:'Tu te paies',bandeau:'avec ce qui reste ?',punch:'Ton travail se paie.',question:'Ton prix te paie-t-il ? On vérifie par mail :',note:'Exemple simplifié, hors taxes, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div><div class="a l" id=l3 style="left:70px;top:574px"></div><div class="a g" id=l4 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><g id=cs><rect x=62 y=756 width=880 height=226 rx=26 fill="#fff" stroke="#1035CB" stroke-width=6 /><rect x=76 y=770 width=852 height=198 rx=16 fill="#EAF6FF"/></g><line id=sol x1=62 x2=942 y1=${SOL+3} y2=${SOL+3} stroke="#1035CB" stroke-width=6 stroke-linecap=round />
+${NOMS.map((n,i)=>`<g id=f${i}><ellipse cx=0 cy=0 rx=52 ry=7 fill="#286EFF" opacity=.25 /><path d="M-46 0V-46Q-46 -84 0 -84T46 -46V0Z" fill="${COL[i]}"/><circle cy=-108 r=30 fill="${COL[i]}" stroke="#DAEDFE" stroke-width=5 /><circle cx=-10 cy=-112 r=4.5 fill="#fff"/><circle cx=10 cy=-112 r=4.5 fill="#fff"/><path id=m${i} fill=none stroke="#fff" stroke-width=4 stroke-linecap=round /></g>`).join('')}
+<g id=pc>${Array.from({length:40},()=>`<g><circle r=23 fill="#1035CB"/><circle r=18 fill="#5DB4FF"/><text y=9 text-anchor=middle font-size=25 font-weight=800 fill="#fff">€</text></g>`).join('')}</g></svg>
+<div class=a id=kl style="left:70px;top:704px;font-size:34px;font-weight:500;color:#33466E">Dans la caisse</div><div class=a id=kv style="right:138px;top:700px;font-size:42px;font-weight:800;color:#1035CB;transform-origin:100% 50%"></div>
+${NOMS.map((n,i)=>`<div class=a id=n${i} style="top:1156px;left:0;width:176px;text-align:center;font-size:31px;font-weight:${i==4?800:500};line-height:1.2">${n}<br><b id=v${i} style="font-size:36px;font-weight:800;color:#1035CB"></b></div>`).join('')}
+<div class="a c" id=c1 style="left:70px;top:1248px"></div><div class="a c" id=c2 style="left:70px;top:1306px;color:#1035CB"></div>`,
+init(){W('l1','20 ventes à 150_€ : 3_000_€ encaissés.');W('l2','Et tout le monde se sert.');W('l3','20 ventes à 200_€ : 4_000_€ encaissés.');W('l4','Cette fois, tu passes en premier.');W('c1','Ta paie est un coût, comme le loyer.');W('c2','Ajoute-la à ton prix : 200_€, pas 150.')},
+scene(t){
+ txt('l1',t,2.5,.07,RET);txt('l2',t,4.2,.08,RET);txt('l3',t,RET+.35,.06);txt('l4',t,RET+1.1,.07);
+ $('cs').setAttribute('opacity',P(t,1,.4));$('sol').setAttribute('opacity',P(t,1,.4));
+ const ph=t<RET+.5?1:2,C=ph==1?C1:C2,A=ph==1?A1:A2;
+ // position dans la file : à 13,1 s tu sautes par-dessus les autres
+ const sw=io(P(t,RET+.1,1)),X=[0,1,2,3,4].map(i=>i==4?SX(mix(4,0,sw)):SX(i+sw));
+ let pris=0;const got=[0,0,0,0,0];
+ [...$('pc').children].forEach((g,i)=>{const c=C[i];if(!c){g.setAttribute('opacity',0);g.setAttribute('transform','translate(500 850) scale(0)');return}
+  const r=ph==1?1+Math.floor(i/10):Math.floor(i/10),x0=119+(i%10)*85,y0=797+r*48,ap=ph==1?1.35+i*.025:RET+.7+i*.025,k=back(P(t,ap,.35))*(t>ap?1:0),u=P(t,c.s,.5),e=u*u*(3-2*u);
+  if(u>=.95){got[c.q]++;pris++}
+  const x=mix(x0,X[c.q],e),y=mix(y0,SOL-60,e)-Math.sin(Math.PI*u)*40;g.setAttribute('opacity',u>=1?0:1);g.setAttribute('transform',`translate(${x} ${y}) scale(${Math.max(0,k*(1-.45*e))})`)});
+ const tot=ph==1?3000:4000*io(P(t,RET+.7,1));$('kv').textContent=euro(Math.round(Math.max(0,tot-pris*100)/100)*100);$('kl').style.opacity=$('kv').style.opacity=P(t,1.7,.3);$('kv').style.transform=`scale(${1+beat(t,RET+1.9,.5)*.08+beat(t,10.9,.4)*.1})`;
+ NOMS.forEach((n,i)=>{const a=A.find(z=>z[0]==i),s=a[2],en=out(P(t,1.7+i*.16,.6)),dur=a[1]*.05+.4;
+  const act=t>s-.15&&t<s+dur?Math.abs(Math.sin((t-s+.15)*8))*14:0,mo=i==4,hop=mo?Math.sin(Math.PI*sw)*175:Math.sin(Math.PI*sw)*10;
+  const tri=mo?io(P(t,11,.5))*(1-io(P(t,RET-.1,.3))):0,joie=mo?io(P(t,15.9,.4)):0,resp=Math.sin(t*2.6+i)*.012;
+  const imp=mo&&t<10?beat(t%1.6,.2,.4)*6*(t>5?1:0):0;
+  $('f'+i).setAttribute('transform',`translate(${X[i]+(1-en)*900} ${SOL-act-hop-imp-(mo?beat(t,19.4,.5)*26:0)}) scale(${1+tri*.1+joie*.06} ${1-tri*.2+joie*.06+resp})`);
+  $('m'+i).setAttribute('d',`M-9 -98Q0 ${-98+(mo?mix(mix(2,-10,tri),13,joie):got[i]?9:2)} 9 -98`);
+  const N=$('n'+i);N.style.transform=`translateX(${X[i]-88}px)`;N.style.opacity=P(t,2.1+i*.14,.3)*(1-beat(t,RET+.1,1)*.8);
+  const v=got[i]?(mo?'+ ':'− ')+euro(got[i]*100):'';if($('v'+i).textContent!==v)$('v'+i).textContent=v});
+ txt('c1',t,18.9,.05);txt('c2',t,19.6,.05);
+}});
+</script>

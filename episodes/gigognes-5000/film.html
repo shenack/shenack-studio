@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Poupées gigognes : la grande = ce que tu encaisses. On ouvre, une plus petite saute dehors après chaque dépense. Surface proportionnelle au montant.
+const M=[5000,3000,1800,1000],H=M.map(m=>350*Math.sqrt(m/5000)),CX=[182,420,632,822],SOL=1108,OUV=[6,9.2,12.4],C=[['#1035CB','#3E92FF'],['#2A6BEB','#8FD0FF'],['#3E92FF','#CFEAFF'],['#1035CB','#8FD0FF']];
+const F='M50 0C78 0 85 19 83 39C82 52 99 62 99 95C99 130 92 160 77 160H23C8 160 1 130 1 95C1 62 18 52 17 39C15 19 22 0 50 0Z';
+const SUB=[['encaissés',''],['après 2 000 €','d’achats'],['après 1 200 €','de frais fixes'],['après 800 €','de cotisations']];
+const demi=(i,h)=>`<g clip-path="url(#${h?'ch':'cb'})"><path d="${F}" fill="${C[i][0]}"/>${h?`<ellipse cx=50 cy=37 rx=24 ry=25 fill="#fff"/><path d="M26 34Q30 10 50 11T74 34Q62 27 50 18Q38 27 26 34Z" fill="#02102E"/><circle cx=41 cy=39 r=3 fill="#02102E"/><circle cx=59 cy=39 r=3 fill="#02102E"/><path id=s${i} fill=none stroke="#1035CB" stroke-width=2.6 stroke-linecap=round /><path d="M16 74Q50 92 84 74" fill=none stroke="${C[i][1]}" stroke-width=4 />`:`<rect x=0 y=86 width=100 height=8 fill="${C[i][1]}"/><circle cx=50 cy=124 r=20 fill="${C[i][1]}"/><text x=50 y=133.500 text-anchor=middle font-size=27 font-weight=800 fill="${C[i][0]}">€</text>`}<path d="M10 100C10 72 27 62 27 46" fill=none stroke="#fff" stroke-width=4 opacity=.35 stroke-linecap=round /></g>`;
+episode({titre:'Tu gagnes 5 000 € ?',bandeau:'Non, tu les encaisses.',punch:'Regarde ce qui reste.',question:'On calcule ton vrai gain ? Écris-moi par mail :',note:'Exemple simplifié, hors taxes. Avant impôt sur le revenu.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><clipPath id=ch><rect x=-5 y=-5 width=110 height=91 /></clipPath><clipPath id=cb><rect x=-5 y=86 width=110 height=80 /></clipPath></defs>
+${[3,2,1,0].map(i=>`<g id=d${i}><ellipse cx=50 cy=160 rx=46 ry=5 fill="#286EFF" opacity=.25 />${`<ellipse id=o${i} cx=50 cy=87 rx=48 ry=6 fill="#02102E"/>`}<g id=bas${i}>${demi(i,0)}</g><g id=h${i}>${demi(i,1)}</g></g>`).join('')}</svg>
+${M.map((m,i)=>`<div class=a id=n${i} style="left:${CX[i]-130}px;width:260px;top:1118px;text-align:center;font-size:${i==3?26:27}px;font-weight:500;line-height:1.2;color:#33466E"><b style="font-size:42px;font-weight:800;color:#1035CB">${euro(m)}</b><br><span style="font-weight:700;color:#02102E">${SUB[i][0]}</span><br>${SUB[i][1]}</div>`).join('')}
+<div class="a c" id=c1 style="left:70px;top:1250px"></div><div class="a c" id=c2 style="left:70px;top:1308px;color:#1035CB"></div>`,
+init(){W('l1','5_000_€ de ventes ce mois-ci.');W('l2','Ouvre, et regarde dedans.');W('c1','Chiffre d’affaires : 5_000_€.');W('c2','Ce que tu gagnes : 1_000_€.')},
+scene(t){
+ txt('l1',t,2.5,.08);txt('l2',t,4.2,.08);
+ M.forEach((m,i)=>{const k=H[i]/160,ouv=OUV[i],g=$('d'+i);let x=CX[i],y=SOL,sx=1,sy=1,vu=1,rot=0;
+  if(i==0){const c=chute(t,1.2);y+=c.y;sx=c.sx;sy=c.sy;vu=c.vu?1:0}
+  else{const s=OUV[i-1]+.35,u=P(t,s,.95),e=u*u*(3-2*u);vu=t>s-.3?1:0;x=mix(CX[i-1],CX[i],io(P(t,s+.22,.7)));y=SOL-Math.sin(Math.PI*Math.pow(u,.8))*(i==1?95:130);const q=t-s-.95;if(q>0){const z=Math.exp(-q*7)*Math.cos(q*22)*.1;sx=1+z;sy=1-z;rot=Math.exp(-q*3)*Math.sin(q*13)*5}}
+  // tremblement avant l'ouverture, puis couvercle levé
+  const tr=ouv?beat(t,ouv-.7,.7):0,op=ouv?io(P(t,ouv,.35))-io(P(t,ouv+1.15,.35)):0;rot+=Math.sin(t*45)*2.4*tr;
+  const fin=io(P(t,17.9,.5));if(i==3){const j=beat(t,18.3,.5)+beat(t,18.85,.4)*.5;y-=j*46;sx*=1+fin*.12;sy*=1+fin*.12}
+  g.setAttribute('opacity',vu*(i<3?1-fin*.35:1));g.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${k*sx} ${k*sy}) translate(-50 -160)`);
+  $('h'+i).setAttribute('transform',`translate(${-6*op} ${-22*op}) rotate(${-13*op} 50 80)`);$('o'+i).setAttribute('opacity',op>.03?1:0);
+  $('s'+i).setAttribute('d',`M43 49Q50 ${i==3?mix(48,58,fin):54} 57 49`);
+  const n=$('n'+i),a=i?OUV[i-1]+1.25:2.1;n.style.opacity=P(t,a,.3)*1;n.style.transform=`translateY(${(1-out(P(t,a,.4)))*24}px)`});
+ txt('c1',t,15.6,.08);txt('c2',t,17.6,.09);
+}});
+</script>

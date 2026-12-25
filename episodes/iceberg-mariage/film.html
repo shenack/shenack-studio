@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Iceberg : la partie visible = 10 h de mariage. Un flash rend la mer transparente et révèle 20 h cachées. Surface de chaque tranche proportionnelle aux heures.
+const PT=[[758,262,312],[812,208,352],[868,170,410],[930,92,474],[1000,72,500],[1085,122,452],[1160,196,372],[1212,268,300]];
+const bord=y=>{let i=0;while(i<PT.length-2&&y>PT[i+1][0])i++;const[a,b]=[PT[i],PT[i+1]],k=(y-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],k),mix(a[2],b[2],k)]};
+const Y0=758,Y1=1212,larg=y=>{const b=bord(y);return b[1]-b[0]};let S=0;for(let y=Y0;y<Y1;y++)S+=larg(y+.5);
+const coupe=h=>{let s=0,y=Y0;while(s<S*h/30&&y<Y1){s+=larg(y+.125)*.25;y+=.25}return y},K=[Y0,coupe(10),coupe(14),coupe(18),Y1],MER=K[1];
+const tranche=(a,b)=>{const ys=[a,...PT.map(p=>p[0]).filter(y=>y>a&&y<b),b];return 'M'+ys.map(y=>bord(y)[1]+' '+y).join('L')+'L'+ys.reverse().map(y=>bord(y)[0]+' '+y).join('L')+'Z'};
+const TR=[8.6,9.9,11.2],NM=['Trajets : 4 h','Tri : 4 h','Retouches : 12 h'],CO=['#5DB4FF','#3E92FF','#1035CB'];
+episode({titre:'Un mariage photo : 300 €.',bandeau:'Combien de l’heure ?',punch:'Compte toutes tes heures.',question:'On calcule ton taux horaire ? Par mail :',note:'Exemple simplifié, hors taxes, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><clipPath id=cm><rect x=56 y=700 width=888 height=530 rx=26 /></clipPath></defs><g clip-path="url(#cm)"><path id=mer fill="#A9D8FF"/>
+<g id=ice><path d="${tranche(K[1],K[4])}" fill="#8FD0FF"/>${NM.map((n,i)=>`<path id=q${i} d="${tranche(K[i+1],K[i+2])}" fill="${CO[i]}" stroke="#DAEDFE" stroke-width=4 stroke-linejoin=round />`).join('')}<path d="${tranche(K[0],K[1])}" fill="#fff" stroke="#8FD0FF" stroke-width=5 stroke-linejoin=round /><path d="M312 758L352 812L410 868L474 930L330 930L300 850Z" fill="#CFEAFF" id=omb />
+<text x=278 y=${MER-22} text-anchor=middle font-size=32 font-weight=800 fill="#02102E">Le mariage : 10 h</text>${NM.map((n,i)=>`<text id=u${i} x=${i==2?285:285} y=${(K[i+1]+Math.min(K[i+2],1130))/2+(i?11:14)} text-anchor=middle font-size=30 font-weight=800 fill="${i?'#fff':'#02102E'}">${n}</text>`).join('')}
+<g id=cam transform="translate(287 758)"><path d="M-20 0L-30 14M20 0L30 14" stroke="#02102E" stroke-width=5 /><rect x=-32 y=-42 width=64 height=44 rx=9 fill="#02102E"/><rect x=-12 y=-50 width=24 height=12 rx=4 fill="#02102E"/><circle cy=-20 r=15 fill="#DAEDFE"/><circle cy=-20 r=9 fill="#1035CB"/><circle id=led cx=23 cy=-34 r=4 fill="#8FD0FF"/></g></g>
+<path id=voile fill="#1035CB"/><path id=ecume fill=none stroke="#fff" stroke-width=7 opacity=.9 /></g><circle id=fl cx=310 cy=724 r=100 fill="#fff" opacity=0 /></svg>
+<div class=a id=a1 style="left:560px;top:762px;font-size:34px;font-weight:500">Ce que le client voit</div><div class=a id=a2 style="left:560px;top:796px;font-size:76px;font-weight:800;color:#1035CB">10 h</div>
+<div class=a id=b3 style="left:560px;top:954px;font-size:34px;font-weight:500">Ce qu’il ne voit pas</div><div class=a id=b4 style="left:560px;top:986px;font-size:68px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class=a id=d1 style="left:560px;top:1078px;font-size:31px;font-weight:700">300 € − 60 € de frais</div><div class=a id=d2 style="left:560px;top:1114px;font-size:31px;font-weight:700">= 240 € pour 30 h</div><div class=a id=d3 style="left:560px;top:1152px;font-size:50px;font-weight:800;color:#1035CB;transform-origin:0 50%">8 € de l’heure</div>
+<div class="a c" id=c1 style="left:70px;top:1246px"></div><div class="a c" id=c2 style="left:70px;top:1306px;color:#1035CB"></div>`,
+init(){W('l1','10_h de photos, payées 300_€.');W('l2','30_€ de l’heure ? Regarde dessous.');W('c1','Pour gagner 20_€ de l’heure :');W('c2','30_h × 20_€ + 60_€ de frais = 660_€.')},
+scene(t){
+ txt('l1',t,2.5,.08);txt('l2',t,4.4,.08);
+ const FL=7,en=out(P(t,1.1,1.1)),am=3+9*Math.exp(-Math.max(0,t-1.4)*1.3)+8*beat(t,FL,1),bob=Math.sin(t*1.7)*4;
+ const onde=(d,fin)=>{let q='';for(let x=50;x<=950;x+=12)q+=(q?'L':'M')+x+' '+(MER+(1-en)*340+d+Math.sin(x*.017+t*2.2)*am+Math.sin(x*.041-t*1.6)*am*.4);return q+(fin?'L950 1240L50 1240Z':'')};
+ $('mer').setAttribute('d',onde(0,1));$('voile').setAttribute('d',onde(0,1));$('ecume').setAttribute('d',onde(0,0));
+ $('ice').setAttribute('transform',`translate(0 ${bob+(1-en)*520}) rotate(${Math.sin(t*1.2)*.8+Math.exp(-Math.max(0,t-FL)*2)*(t>FL?Math.sin((t-FL)*9)*2.2:0)} 285 985)`);
+ $('omb').setAttribute('opacity',.0);
+ $('voile').setAttribute('opacity',1-io(P(t,FL+.1,.9)));
+ const f=t>FL?Math.exp(-(t-FL)*5):0;$('fl').setAttribute('opacity',f);$('fl').setAttribute('r',60+700*out(P(t,FL,.5)));$('led').setAttribute('fill',t>5.6&&t<FL&&t%.4<.2?'#fff':'#8FD0FF');
+ $('cam').setAttribute('transform',`translate(287 758) scale(${1+beat(t,FL-.12,.35)*.18})`);
+ let h=0;TR.forEach((s,i)=>{const u=io(P(t,s,.45));h+=[4,4,12][i]*io(P(t,s,.6));$('q'+i).setAttribute('opacity',u);$('q'+i).setAttribute('transform',`translate(${beat(t,s,.5)*14} 0)`);$('u'+i).setAttribute('opacity',P(t,s+.15,.3))});
+ const V=(id,s)=>{const o=out(P(t,s,.4));$(id).style.opacity=o;$(id).style.transform=`translateX(${(1-o)*36}px)`};
+ V('a1',3.2);V('a2',3.4);V('b3',8.3);V('b4',8.5);const x=Math.round(h)+' h';if($('b4').textContent!==x)$('b4').textContent=x;$('b4').style.transform=`scale(${1+TR.reduce((a,s)=>a+beat(t,s+.5,.35)*.13,0)})`;
+ V('d1',13);V('d2',14);V('d3',15.1);if(t>15.5)$('d3').style.transform=`scale(${1+beat(t,15.5,.5)*.08})`;
+ txt('c1',t,17.1,.07);txt('c2',t,18.6,.07);
+}});
+</script>
