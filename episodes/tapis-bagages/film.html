@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Tapis à bagages : 8 000 € en quatre valises (surface proportionnelle au montant). Trois ont déjà un propriétaire et quittent le tapis, la tienne reste.
+const V=[[3000,'#1035CB'],[2000,'#3E92FF'],[1400,'#5DB4FF'],[1600,'#1035CB']],SOL=954,K=3.6,D=V.map(([m])=>({w:Math.sqrt(m)*K*1.07,h:Math.sqrt(m)*K*.86}));
+const G=24,X0=[];{let x=926;D.forEach((d,i)=>{x-=d.w;X0[i]=x+d.w/2;x-=G})}
+const LG=[['Fournisseur à payer',7.2,3000],['Acompte, travail pas commencé',9.6,2000],['TVA à reverser à l’État',12,1400]],B0=1012,LH=50;
+const valise=(i,[m,c],{w,h})=>`<g id=v${i}><path d="M-34 ${-h}v-20q0-10 10-10h48q10 0 10 10v20" fill=none stroke="#02102E" stroke-width=9 /><rect x=${-w/2} y=${-h} width=${w} height=${h-10} rx=20 fill="${c}" stroke="#fff" stroke-width=5 /><rect x=${-w/2+20} y=${-h+14} width=${w-40} height=8 rx=4 fill="#fff" opacity=.55 /><path d="M${-w/2+20} -30H${w/2-20}" stroke="#fff" stroke-width=4 opacity=.4 /><circle cx=${-w/2+34} cy=-9 r=9 fill="#02102E"/><circle cx=${w/2-34} cy=-9 r=9 fill="#02102E"/><text y=${-h/2+7} text-anchor=middle font-size=33 font-weight=800 fill="${c=='#5DB4FF'?'#02102E':'#fff'}">${euro(m)}</text></g>`;
+episode({titre:'Ton compte est plein.',bandeau:'Cet argent n’est pas à toi.',punch:'Compte ce qui est à toi.',question:'Combien est vraiment à toi ? Écris par mail :',note:'Exemple simplifié, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div><div class="a g" id=l4 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><clipPath id=cb><rect x=62 y=560 width=880 height=440 /></clipPath></defs><g id=tapis><rect x=62 y=${SOL} width=880 height=34 rx=17 fill="#02102E"/><g id=rl></g></g><g clip-path="url(#cb)">${V.map((v,i)=>valise(i,v,D[i])).join('')}</g></svg>
+<div class=a id=kl style="left:70px;top:700px;font-size:34px;font-weight:500;color:#33466E">Sur ton compte</div><div class=a id=kv style="right:138px;top:692px;font-size:50px;font-weight:800;color:#1035CB;transform-origin:100% 50%"></div>
+<div class=a id=bd style="left:62px;top:${B0-6}px;width:880px;height:${LH*4+20}px;border-radius:18px;background:#fff;transform-origin:50% 0"></div>
+${[...LG,['Vraiment à toi',17,1600]].map(([n,,m],i)=>`<div class=a id=r${i} style="left:62px;width:880px;top:${B0+4+i*LH}px;height:${LH}px;line-height:${LH}px;font-size:${i==3?42:34}px;font-weight:${i==3?800:500};color:${i==3?'#1035CB':'#02102E'}"><span style="position:absolute;left:24px">${n}</span><b style="position:absolute;right:24px;font-weight:800">${i<3?'− ':'= '}${euro(m)}</b></div>`).join('')}
+<div class="a c" id=c1 style="left:70px;top:1252px"></div><div class="a c" id=c2 style="left:70px;top:1310px;color:#1035CB"></div>`,
+init(){W('l1','Tu vois 8_000_€ sur ton compte.');W('l2','Tu peux tout dépenser ?');W('l4','Chaque valise a un propriétaire.');W('c1','Avant de dépenser, retire');W('c2','ce que tu dois déjà aux autres.');$('rl').innerHTML=Array.from({length:18},()=>`<g><circle r=10 fill="#8FD0FF"/><path d="M-7 0H7" stroke="#02102E" stroke-width=4 /></g>`).join('')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,4.3,.08,6.3);txt('l4',t,6.6,.07);
+ // arrivée des valises, puis le tapis repart trois fois : la valise de droite sort à chaque fois
+ const arr=out(P(t,1.2,1.7)),S=LG.map(([, s])=>io(P(t,s+.3,1.1)));let av=(arr-1)*980;
+ // avance cumulée : la valise i sort (bord gauche au-delà de 942) puis la suivante prend sa place
+ const pas=[D[0].w+G+4,D[1].w+G,D[2].w+G];S.forEach((k,i)=>av+=pas[i]*k);
+ const fin=io(P(t,15.2,1.2)),cx=X0[3]+pas[0]+pas[1]+pas[2],glis=(cx-500)*fin;
+ V.forEach((v,i)=>{let x=X0[i]+av,y=SOL,r=0,s=1;if(i==3){x-=glis;const h=Math.sin(Math.PI*P(t,17,.55));y-=h*36;r=-h*7;s=1+.1*back(P(t,17,.5))*(t>17)}
+  const vib=(t<2.6||S.some(k=>k>0&&k<1)||(fin>0&&fin<1))?Math.sin(t*38+i*2)*1.6:0;$('v'+i).setAttribute('transform',`translate(${x} ${y+vib}) rotate(${r}) scale(${s})`)});
+ [...$('rl').children].forEach((g,i)=>g.setAttribute('transform',`translate(${84+i*49.2} ${SOL+17}) rotate(${(av-glis)*2.2})`));$('tapis').setAttribute('opacity',P(t,1,.35));
+ let tot=8000;LG.forEach(([,s,m],i)=>tot-=m*S[i]);$('kv').textContent=euro(Math.round(tot/50)*50);$('kl').style.opacity=$('kv').style.opacity=P(t,2,.3);$('kv').style.transform=`scale(${1+LG.reduce((a,[,s])=>a+beat(t,s+1.1,.45)*.12,0)+beat(t,17,.6)*.16})`;
+ const L=$('kl'),z=t>17?'Vraiment à toi':'Sur ton compte';if(L.textContent!=z)L.textContent=z;
+ $('bd').style.transform=`scaleY(${io(P(t,6.5,.5))})`;[...LG.map(x=>x[1]),17].forEach((s,i)=>{$('r'+i).style.opacity=P(t,s,.12);$('r'+i).style.transform=`perspective(600px) rotateX(${(1-back(P(t,s,.45)))*-90}deg)`});
+ txt('c1',t,18.4,.06);txt('c2',t,19.1,.05);
+}});
+</script>
