@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Roue de hamster : 40 segments = 40 heures (20 h de route, 20 h d'attente). 15 h d'attente s'envolent, la roue rapetisse, quitte son socle et avance enfin.
+const SOL=1206,CX=300,R0=214,R1=R0*25/40,CY=SOL-46-R0-12,EP=30;
+const GARDE=[];{let p=0;for(let i=0;i<40;i++){const route=i%2==0;if(route||p<5&&i%8==1){if(!route)p++;GARDE.push(i)}}}
+const arc=(cx,cy,r,a,b)=>{const p=(q,z)=>`${cx+z*Math.cos(q)} ${cy+z*Math.sin(q)}`,ri=r-EP;return`M${p(a,r)}A${r} ${r} 0 0 1 ${p(b,r)}L${p(b,ri)}A${ri} ${ri} 0 0 0 ${p(a,ri)}Z`};
+const roue='<circle r=27 fill="#02102E"/><circle r=13 fill="#DAEDFE"/><path d="M-13 0H13M0 -13V13" stroke="#02102E" stroke-width=4 />';
+episode({titre:'Il fait 40 courses par semaine.',bandeau:'Et presque rien en poche.',punch:'L’attente a un prix.',question:'Tes heures te paient mal ? Parlons-en par mail :',note:'Exemple simplifié, hors taxes, avant cotisations et impôts.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:45px"></div><div class="a l" id=l3 style="left:70px;top:574px"></div><div class="a g" id=l4 style="left:70px;top:630px;font-size:48px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><ellipse id=om cx=${CX} cy=${SOL+4} rx=190 ry=12 fill="#286EFF" opacity=.22 /><line id=sol x1=62 x2=942 y1=${SOL} y2=${SOL} stroke="#1035CB" stroke-width=6 stroke-linecap=round /><path id=socle d="M${CX-86} ${CY+120}L${CX-130} ${SOL-4}M${CX+86} ${CY+120}L${CX+130} ${SOL-4}" stroke="#8FD0FF" stroke-width=18 stroke-linecap=round />
+<g id=segs>${Array.from({length:40},(_,i)=>`<path fill="${i%2?'#fff':'#1035CB'}" stroke="${i%2?'#5DB4FF':'#1035CB'}" stroke-width=3 stroke-linejoin=round />`).join('')}</g><circle id=ax r=15 fill="#1035CB" stroke="#fff" stroke-width=5 />
+<g id=sc><g id=corps><path d="M-62 -40H-6L8 -26H36L52 -92" fill=none stroke="#3E92FF" stroke-width=20 stroke-linecap=round stroke-linejoin=round /><path d="M38 -100H64" stroke="#02102E" stroke-width=9 stroke-linecap=round /><rect x=-96 y=-122 width=62 height=62 rx=9 fill="#1035CB" stroke="#fff" stroke-width=4 /><path d="M-96 -101H-34" stroke="#fff" stroke-width=4 /><path d="M-22 -54L-8 -104L38 -96" fill=none stroke="#02102E" stroke-width=17 stroke-linecap=round stroke-linejoin=round /><path d="M-20 -54L12 -52L14 -30" fill=none stroke="#02102E" stroke-width=15 stroke-linecap=round stroke-linejoin=round /><circle cx=0 cy=-136 r=24 fill="#1035CB" stroke="#fff" stroke-width=4 /><path d="M6 -142H24V-128H8Z" fill="#DAEDFE"/></g><g id=ra>${roue}</g><g id=rb>${roue}</g></g></svg>
+<div class=a id=a0 style="left:560px;top:722px;font-size:34px;font-weight:500;color:#33466E">Sa semaine</div><div class=a id=a1 style="left:560px;top:758px;font-size:84px;font-weight:800;color:#1035CB;line-height:1.1;transform-origin:0 50%"></div>
+<div class=a id=a2 style="left:560px;top:866px;font-size:36px;font-weight:700"><span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#1035CB;margin-right:14px;vertical-align:-3px"></span>20 h il roule</div>
+<div class=a id=a3 style="left:560px;top:918px;font-size:36px;font-weight:700"><span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#fff;border:3px solid #5DB4FF;margin-right:14px;vertical-align:-3px"></span><span id=at></span></div>
+<div class=a id=a4 style="left:560px;top:1002px;font-size:38px;font-weight:700"></div><div class=a id=a5 style="left:560px;top:1050px;font-size:50px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class="a c" id=c1 style="left:70px;top:1252px"></div><div class="a c" id=c2 style="left:70px;top:1310px;color:#1035CB"></div>`,
+init(){W('l1','40 courses à 8_€ : 320_€ encaissés.');W('l2','Moins 120_€ de scooter : reste 200_€.');W('l3','Il ne sort qu’aux heures de pointe.');W('l4','15 h d’attente en moins.');W('c1','Mêmes 40 courses, mêmes 200_€.');W('c2','Mais 8_€ de l’heure, au lieu de 5_€.')},
+scene(t){
+ txt('l1',t,2.5,.07,13.7);txt('l2',t,4.6,.07,13.7);txt('l3',t,14,.06);txt('l4',t,14.8,.07);
+ const k=io(P(t,15.1,1.1)),ap=out(P(t,1.1,.7)),av=io(P(t,16.9,1.6)),tb=P(t,16.35,.45),R=mix(R0,R1,k),bas=mix(SOL-46-12,SOL-3,tb*tb);
+ const px=CX+(1-ap)*-620+mix(0,48,av)-60*Math.sin(Math.PI*P(t,16.75,.5))*.4,reb=t>16.8?-Math.abs(Math.sin((t-16.8)*9))*22*Math.exp(-(t-16.8)*5):0,cy=bas-R+reb;
+ // vitesse : la roue tourne, s'arrête pour montrer l'attente (8,6 s), repart, puis roule vraiment
+ const rot=1.15*Math.min(t,8.4)+(t>9.9?1.15*(Math.min(t,15)-9.9):0)+(t>15?.35*(Math.min(t,16.8)-15):0)+48/R1*av*2.2+(t>18.5?.12*Math.sin((t-18.5)*1.4):0);
+ [...$('segs').children].forEach((s,i)=>{const j=GARDE.indexOf(i),g=j>=0,pa=mix(Math.PI/20,Math.PI*2/25,k),a0=i*Math.PI/20,a=g?mix(a0,j*Math.PI*2/25,k):a0,jeu=.012,vis=P(t,1.2+i*.02,.2);
+  if(g){s.setAttribute('d',arc(px,cy,R,a+rot+jeu,a+rot+pa-jeu));s.setAttribute('opacity',vis)}
+  else{const f=P(t,15.05+(i%7)*.05,.8),d=out(f)*60;const q=a+rot+Math.PI/40;s.setAttribute('d',arc(px+Math.cos(q)*d,cy+Math.sin(q)*d*.8,R0,a+rot+jeu,a+rot+Math.PI/20-jeu));s.setAttribute('opacity',vis*(1-f))}
+  if(i%2){s.setAttribute('fill',t>8.6&&t<11?`rgb(${255-Math.round(112*Math.abs(Math.sin((t-8.6)*4)))},${255-Math.round(47*Math.abs(Math.sin((t-8.6)*4)))},255)`:'#fff')}});
+ const e=mix(1,.72,k),roule=t<8.5||t>9.9,vb=roule?Math.sin(t*31)*1.8:0;$('sc').setAttribute('transform',`translate(${px+3} ${cy+R-EP-25*e-14*(1-k)-6*k}) scale(${e}) rotate(${roule?-2:0})`);$('sc').setAttribute('opacity',ap);
+ $('corps').setAttribute('transform',`translate(0 ${18+vb})`);$('ra').setAttribute('transform',`translate(-60 0) rotate(${rot*430})`);$('rb').setAttribute('transform',`translate(56 0) rotate(${rot*430})`);
+ $('ax').setAttribute('cx',CX);$('ax').setAttribute('cy',CY);$('ax').setAttribute('opacity',0);$('socle').setAttribute('opacity',ap*(1-P(t,16.2,.35)));$('sol').setAttribute('opacity',P(t,1,.4));$('om').setAttribute('cx',px);$('om').setAttribute('rx',mix(190,120,k));$('om').setAttribute('opacity',.22*ap);
+ const h=Math.round(40*io(P(t,2.2,4.6))-15*k),L=(i,x)=>{if($(i).dataset.v!==x){$(i).dataset.v=x;$(i).textContent=x}};L('a1',h+' h');$('a0').style.opacity=$('a1').style.opacity=P(t,2.1,.3);$('a1').style.transform=`scale(${1+beat(t,6.7,.5)*.1+beat(t,16.1,.6)*.14})`;
+ $('a2').style.opacity=P(t,7.6,.3);$('a3').style.opacity=P(t,8.6,.3);L('at',Math.round(20-15*k)+' h il attend');
+ const p1=t<16.6;L('a4',p1?'200 € ÷ 40 h =':'200 € ÷ 25 h =');L('a5',p1?'5 € de l’heure':'8 € de l’heure');$('a4').style.opacity=p1?P(t,10.4,.3)*(1-P(t,16.3,.25)):P(t,17,.3);$('a5').style.opacity=p1?P(t,11.2,.25)*(1-P(t,16.3,.25)):P(t,17.6,.25);$('a5').style.transform=`scale(${1+beat(t,11.2,.5)*.12+beat(t,17.6,.6)*.14})`;
+ txt('c1',t,18.7,.06);txt('c2',t,19.5,.05);
+}});
+</script>
