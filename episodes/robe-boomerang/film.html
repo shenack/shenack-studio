@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Portant de 10 robes : 8 partent en colis, 2 reviennent en boomerang et se raccrochent, 2 n'ont jamais bougé.
+const XR=i=>106+i*88,YR=716,CO=['#1035CB','#3E92FF','#5DB4FF'],ROBE='M-13 30L-24 34L-19 58L-15 74L-37 160Q0 172 37 160L15 74L19 58L24 34L13 30Q0 46 -13 30Z';
+const TP=i=>6.9+i*.2,RET=[[6,10],[7,10.35]],B0=966,LH=62;
+const LG=[['6 robes vraiment vendues à 40 €','240 €',11.9],['10 robes achetées à 20 €','− 200 €',13],['8 envois à 5 €','− 40 €',14.1],['Il lui reste','0 €',15.4]];
+const colis='<rect x=-34 y=-28 width=68 height=56 rx=7 fill="#fff" stroke="#1035CB" stroke-width=5 /><path d="M-34 -8H34M0 -28V-8" stroke="#1035CB" stroke-width=5 />';
+episode({titre:'Robe à 20 €, vendue 40 €.',bandeau:'Double ? Pas vraiment.',punch:'Compte aussi les retours.',question:'Tu vends en ligne ? Parlons-en par mail :',note:'Exemple simplifié, hors taxes. Le renvoi est payé par la cliente.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div><div class="a l" id=l3 style="left:70px;top:574px"></div><div class="a g" id=l4 style="left:70px;top:630px;font-size:50px"></div><div class="a l" id=l5 style="left:70px;top:574px"></div><div class="a g" id=l6 style="left:70px;top:630px;font-size:50px"></div>
+<div class=a id=bd style="left:62px;top:${B0-8}px;width:880px;height:${LH*4+16}px;border-radius:18px;background:#fff;transform-origin:50% 0"></div>
+${LG.map(([n,m],i)=>`<div class=a id=r${i} style="left:62px;width:880px;top:${B0+i*LH}px;height:${LH}px;line-height:${LH}px;font-size:${i==3?46:38}px;font-weight:${i==3?800:500};color:${i==3?'#1035CB':'#02102E'}"><span style="position:absolute;left:26px">${n}</span><b id=m${i} style="position:absolute;right:26px;font-weight:800;font-size:${i==3?58:42}px;transform-origin:100% 50%">${m}</b></div>`).join('')}
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><rect id=bar x=62 y=${YR-7} width=880 height=12 rx=6 fill="#02102E"/>
+${Array.from({length:10},(_,i)=>`<g id=ci${i}><path d="M0 2V14L-24 32H24L0 14" fill=none stroke="#33466E" stroke-width=5 stroke-linejoin=round stroke-linecap=round /></g>`).join('')}
+${Array.from({length:10},(_,i)=>`<g id=d${i}><path d="${ROBE}" fill="${CO[i%3]}" stroke="#fff" stroke-width=3 stroke-linejoin=round /><path d="M-15 74H15" stroke="#fff" stroke-width=5 /></g>`).join('')}
+${Array.from({length:8},(_,i)=>`<g id=co${i}>${colis}</g>`).join('')}</svg>
+<div class=a id=e1 style="left:570px;width:216px;top:898px;font-size:30px;font-weight:700;text-align:center">2 rendues</div><div class=a id=e2 style="left:762px;width:184px;top:898px;font-size:30px;font-weight:700;text-align:center;color:#33466E">2 invendues</div>
+<div class=a id=q1 style="left:70px;top:1000px;font-size:40px;font-weight:500;color:#33466E">Ce qu’elle croit gagner</div><div class=a id=q2 style="left:70px;top:1044px;font-size:56px;font-weight:800;color:#02102E">400 € − 200 € = <span style="color:#1035CB">200 €</span></div>
+<div class="a c" id=c1 style="left:70px;top:1252px"></div><div class="a c" id=c2 style="left:70px;top:1310px;color:#1035CB;font-size:41px"></div>`,
+init(){W('l1','Sa boutique en ligne : 10 robes à 20_€.');W('l2','Elle les affiche à 40_€.');W('l3','8 robes partent chez les clientes.');W('l4','2 ne se vendent jamais.');W('l5','Puis 2 clientes renvoient leur robe.');W('l6','Elle doit les rembourser.');W('c1','Sans ces 2 retours, il lui restait 80_€.');W('c2','Soigne tes photos et ton guide des tailles.')},
+scene(t){
+ txt('l1',t,2.5,.06,6.5);txt('l2',t,4,.08,6.5);txt('l3',t,6.8,.06,9.6);txt('l4',t,8.1,.07,9.6);txt('l5',t,9.8,.06);txt('l6',t,10.9,.07);
+ const a=out(P(t,1.1,1.3));$('bar').style.transform=`scaleX(${io(P(t,.95,.5))})`;$('bar').style.transformOrigin='62px 0';
+ for(let i=0;i<10;i++){const x=XR(i)-(1-a)*1000,ret=RET.find(r=>r[0]==i),tp=TP(i),vol=i<8?P(t,tp,.3):0;
+  // balancement : arrivée, départ d'une voisine, retour qui se raccroche
+  let r=t>1.1?Math.sin((t-1.1)*6-i*.5)*13*Math.exp(-(t-1.1)*.75):0;r+=Math.sin(t*1.8+i*.8)*1.6;if(ret&&t>ret[1]+1.25){const u=t-ret[1]-1.25;r+=Math.sin(u*9)*16*Math.exp(-u*2)}
+  $('ci'+i).setAttribute('transform',`translate(${x} ${YR}) rotate(${r})`);$('ci'+i).setAttribute('opacity',a>0?1:0);
+  let s=1-io(vol),op=vol<1?1:0;if(ret&&t>ret[1]+1.2){s=back(P(t,ret[1]+1.2,.35));op=1}
+  if(i>7&&t>8.1)op=mix(1,.5,P(t,8.1,.5));if(ret&&t>ret[1]+1.2)op=mix(1,.5,P(t,ret[1]+1.9,.4));
+  $('d'+i).setAttribute('transform',`translate(${x} ${YR}) rotate(${r}) translate(0 ${(1-s)*90}) scale(${Math.max(.001,s)})`);$('d'+i).setAttribute('opacity',a>0?op:0);
+  if(i<8){const g=$('co'+i),k=P(t,tp+.45,.75),e=k*k;let bx=XR(i)+e*(1160-XR(i)),by=YR+96-Math.sin(Math.PI*Math.min(1,k*1.1))*50*(1-e*.3),br=e*25,bs=vol>.3?back(P(t,tp+.12,.3)):0,bo=t<tp+1.2?1:0;
+   if(ret&&t>ret[1]&&t<ret[1]+1.4){const u=P(t,ret[1],1.25),v=io(u)*.35+u*.65;bx=mix(1180,XR(i),v)-Math.sin(Math.PI*v)*430;by=mix(1120,YR+96,v)+Math.sin(Math.PI*v)*70;br=v*720;bs=1-P(t,ret[1]+1.2,.2);bo=1}
+   g.setAttribute('transform',`translate(${bx} ${by}) rotate(${br}) scale(${Math.max(.001,bs)})`);g.setAttribute('opacity',bs>.01?bo:0)}
+ }
+ $('e2').style.opacity=P(t,8.4,.3);$('e1').style.opacity=P(t,11.9,.3);
+ const q=P(t,5,.35)*(1-P(t,9.4,.3));$('q1').style.opacity=q;$('q2').style.opacity=q;$('q2').style.transform=`translateY(${(1-out(P(t,5,.5)))*30}px)`;
+ $('bd').style.transform=`scaleY(${io(P(t,11.5,.45))})`;LG.forEach(([,,s],i)=>{const k=out(P(t,s,.45));$('r'+i).style.opacity=P(t,s,.25);$('r'+i).style.transform=`translateX(${(1-k)*-20}px)`});
+ $('m3').style.transform=`scale(${1+beat(t,15.5,.6)*.45+beat(t,16.4,.5)*.12})`;
+ txt('c1',t,17.2,.07);txt('c2',t,18.8,.06);
+}});
+</script>

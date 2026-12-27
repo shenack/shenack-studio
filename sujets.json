@@ -1,11 +1,6 @@
 {
  "erreur_08h00": [
   {
-   "titre": "Tu baisses tes prix",
-   "bandeau": "pour avoir plus de clients ?",
-   "idee": "Combien de ventes en plus il faut pour compenser"
-  },
-  {
    "titre": "Ton concurrent est moins cher.",
    "bandeau": "Laisse-le faire.",
    "idee": "Même travail, prix bas : il lui faut deux fois plus de clients"
@@ -54,11 +49,6 @@
   }
  ],
  "cas_18h30": [
-  {
-   "titre": "Une robe achetée 20 €, vendue 40 €.",
-   "bandeau": "Double ? Pas vraiment.",
-   "idee": "Retours, invendus, frais d'envoi"
-  },
   {
    "titre": "Un café à 2 €.",
    "bandeau": "Combien de tasses pour le loyer ?",

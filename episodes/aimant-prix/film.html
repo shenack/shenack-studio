@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Un aimant « prix bas » attire 30 clients de plus. Chaque client est un verre rempli de ce qu'il te laisse : plein (20 €) puis à moitié (10 €). 60 moitiés = 30 pleins.
+const PX=376,DX=60,PY=1204,DY=82,pos=i=>({x:PX+(i%10)*DX,y:PY-Math.floor(i/10)*DY});
+const bonh=i=>`<g id=p${i}><circle cy=-61 r=12 fill="#1035CB"/><rect x=-21 y=-46 width=42 height=46 rx=13 fill="#fff"/><g clip-path="url(#cb)"><rect id=n${i} x=-21 width=42 height=60 fill="${i<30?'#1035CB':'#3E92FF'}"/></g><rect x=-21 y=-46 width=42 height=46 rx=13 fill=none stroke="${i<30?'#1035CB':'#3E92FF'}" stroke-width=4 /></g>`;
+episode({titre:'Tu baisses tes prix',bandeau:'pour avoir plus de clients ?',punch:'Calcule avant de baisser.',question:'Un doute sur tes prix ? On en parle par mail :',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div><div class="a l" id=l3 style="left:70px;top:574px"></div><div class="a g" id=l4 style="left:70px;top:630px;font-size:50px"></div><div class="a l" id=l5 style="left:70px;top:574px"></div><div class="a g" id=l6 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK><defs><clipPath id=cb><rect x=-21 y=-46 width=42 height=46 rx=13 /></clipPath></defs>
+<g id=tag><path d="M0 0V26" stroke="#02102E" stroke-width=4 /><path id=tf d="M-96 52L-66 24H66L96 52V116Q96 128 84 128H-84Q-96 128 -96 116Z" fill="#fff" stroke="#1035CB" stroke-width=5 stroke-linejoin=round /><circle cy=40 r=8 fill="#DAEDFE" stroke="#1035CB" stroke-width=4 /><text id=tp y=108 text-anchor=middle font-size=56 font-weight=800 fill="#1035CB"></text></g>
+<g id=ond fill=none stroke="#3E92FF" stroke-width=7 stroke-linecap=round><path/><path/><path/></g>
+<g id=mag><path d="M58 -58H-10A58 58 0 0 0 -10 58H58V22H-10A22 22 0 0 1 -10 -22H58Z" fill="#1035CB" stroke="#fff" stroke-width=4 stroke-linejoin=round /><path d="M30 -58H58V-22H30ZM30 22H58V58H30Z" fill="#8FD0FF" stroke="#fff" stroke-width=4 stroke-linejoin=round /></g>
+${Array.from({length:60},(_,i)=>bonh(i)).join('')}</svg>
+<div class=a id=k1 style="left:70px;top:1046px;font-size:31px;font-weight:700"></div><div class=a id=k2 style="left:70px;top:1084px;font-size:32px;font-weight:500;color:#33466E">Il te reste</div><div class=a id=k3 style="left:70px;top:1116px;font-size:78px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div>
+<div class="a c" id=c1 style="left:70px;top:1252px"></div><div class="a c" id=c2 style="left:70px;top:1310px;color:#1035CB"></div>`,
+init(){W('l1','Tu vends 50_€. Ça te coûte 30_€.');W('l2','Il te reste 20_€ par client.');W('l3','Tu passes à 40_€. Le coût ne bouge pas.');W('l4','Il ne te reste que 10_€.');W('l5','Pour retrouver tes 600_€,');W('l6','il te faut 30 clients de plus.');W('c1','Deux fois plus de clients à servir,');W('c2','pour le même argent à la fin.')},
+scene(t){
+ txt('l1',t,2.5,.07,8.2);txt('l2',t,4.4,.08,8.2);txt('l3',t,8.5,.06,12.6);txt('l4',t,10,.08,12.6);txt('l5',t,12.9,.07);txt('l6',t,13.8,.07);
+ // étiquette : tombe et se balance, se retourne à 8,8 s
+ const c=chute(t,1.2,420),f=P(t,8.8,.5),bal=t>1.6?Math.sin((t-1.6)*5)*9*Math.exp(-(t-1.6)*1.1):0,b2=t>9.2?Math.sin((t-9.2)*7)*7*Math.exp(-(t-9.2)*1.4):0;
+ $('tag').setAttribute('transform',`translate(182 ${712+Math.min(0,c.y)}) rotate(${bal+b2}) scale(${Math.max(.03,Math.abs(Math.cos(Math.PI*f)))} 1)`);$('tag').setAttribute('opacity',c.vu?1:0);
+ $('tp').textContent=f<.5?'50 €':'40 €';$('tf').setAttribute('fill',f<.5?'#fff':'#BFE2FF');
+ // aimant
+ const on=P(t,13.5,.3)*(1-P(t,17.2,.6)),mg=t>1.5?back(P(t,1.5,.5)):0;$('mag').setAttribute('transform',`translate(${170+on*Math.sin(t*50)*2.5} 944) scale(${mg*(1+.12*beat(t,13.4,.5))})`);$('mag').setAttribute('opacity',mix(.35,1,Math.max(on,P(t,13.3,.3))));
+ [...$('ond').children].forEach((e,i)=>{const k=(t*1.3+i/3)%1,r=30+k*70,x=246+k*52;e.setAttribute('d',`M${x} ${944-r*.62}Q${x+r*.42} 944 ${x} ${944+r*.62}`);e.setAttribute('opacity',on*Math.sin(Math.PI*k))});
+ // clients
+ const vide=i=>io(P(t,9.6+(i%10)*.06,1));let nb=0;
+ for(let i=0;i<60;i++){const g=$('p'+i),q=pos(i);let x=q.x,y=q.y,r=0,s=1,o=1;
+  if(i<30){s=t>1.3?back(P(t,1.3+i*.03,.4)):0;if(on)x-=on*(3+2*Math.sin(t*20+i))}
+  else{const j=i-30,s0=13.8+((j*7)%30)*.09,k=P(t,s0,.75),e=out(k);x=mix(q.x+560,q.x,e);y=Math.max(786,mix(q.y-60+((j*37)%200),q.y,e)-Math.sin(Math.PI*k)*40);r=(1-e)*-70;o=k>0?1:0;if(k>=.6)nb++;s=1+beat(t,s0+.5,.35)*.14}
+  // fatigue finale : la foule sautille
+  if(t>16.9&&t<19)y-=Math.abs(Math.sin((t-16.9)*6+i*.9))*9*(1-P(t,18.2,.8));
+  g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${s})`);g.setAttribute('opacity',o);
+  const lv=i<30?1-.5*vide(i):.5,v=Math.sin(t*4+i)*1.2;$('n'+i).setAttribute('y',lv>.99?-48:-46*lv+v)}
+ const v=io(P(t,9.6,1.5)),cl_=30+nb,tot=nb?cl_*10:Math.round((600-300*v)/10)*10,par=t<9.6?20:10;
+ const L=(i,x)=>{if($(i).dataset.v!==x){$(i).dataset.v=x;$(i).textContent=x}};L('k1',`${cl_} clients × ${par} €`);L('k3',tot+' €');
+ $('k1').style.opacity=P(t,5.6,.3);$('k2').style.opacity=P(t,6.1,.3);$('k3').style.opacity=P(t,6.1,.3);$('k3').style.transform=`scale(${1+beat(t,6.1,.5)*.12+beat(t,11.1,.5)*.12+beat(t,17,.6)*.14})`;
+ txt('c1',t,17.6,.07);txt('c2',t,18.9,.06);
+}});
+</script>
