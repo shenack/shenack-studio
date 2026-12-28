@@ -6,14 +6,59 @@
    "idee": "Même travail, prix bas : il lui faut deux fois plus de clients"
   },
   {
-   "titre": "Tu recrutes",
-   "bandeau": "parce que tu es débordé ?",
-   "idee": "Combien de ventes il faut pour couvrir un salaire (exemple, coût total annoncé comme hypothèse)"
-  },
-  {
    "titre": "Tu n'as pas augmenté tes prix",
    "bandeau": "depuis 3 ans ?",
    "idee": "Coûts qui montent, prix fixe : la marge qui fond"
+  },
+  {
+   "titre": "« C'est juste 10 minutes. »",
+   "bandeau": "Tu les offres 6 fois par jour.",
+   "idee": "Petites tâches gratuites : 10 min x 6 = 1 h par jour, comptée au prix de ton heure"
+  },
+  {
+   "titre": "Tu paies tes achats perso",
+   "bandeau": "avec la carte de ta boîte ?",
+   "idee": "Mélanger les deux comptes empêche de voir ce que l'activité laisse vraiment (sans conseil juridique)"
+  },
+  {
+   "titre": "Ton devis dit 3 jours.",
+   "bandeau": "Le chantier en prend 5.",
+   "idee": "Temps sous-estimé : le même prix divisé par plus de jours"
+  },
+  {
+   "titre": "Tu proposes 25 produits.",
+   "bandeau": "Combien te font vivre ?",
+   "idee": "Trier la gamme : quelques produits apportent l'essentiel de ce qu'il reste"
+  },
+  {
+   "titre": "Tu acceptes les paiements",
+   "bandeau": "« quand tu peux » ?",
+   "idee": "Une date écrite sur la facture change le jour où l'argent arrive (sans citer de délai légal)"
+  },
+  {
+   "titre": "Tu copies les prix",
+   "bandeau": "de ton voisin ?",
+   "idee": "Même prix, loyers et achats différents : l'un gagne, l'autre perd"
+  },
+  {
+   "titre": "Tu paies 200 € de pub.",
+   "bandeau": "Combien de ventes derrière ?",
+   "idee": "Budget pub divisé par ce que laisse une vente : le nombre de ventes à obtenir"
+  },
+  {
+   "titre": "Tu ne comptes pas",
+   "bandeau": "tes trajets ?",
+   "idee": "Heures de route non facturées par semaine, ajoutées au temps de travail"
+  },
+  {
+   "titre": "Tu gardes ce client",
+   "bandeau": "qui discute chaque facture ?",
+   "idee": "Temps passé en relances et en messages : ce qu'il reste par heure avec lui et avec un client simple"
+  },
+  {
+   "titre": "Tu attends la fin de l'année",
+   "bandeau": "pour regarder tes chiffres ?",
+   "idee": "Une perte de 150 € par mois vue en janvier ou en décembre : 150 contre 1 800"
   }
  ],
  "concept_12h30": [
@@ -46,6 +91,56 @@
    "titre": "Un gros contrat",
    "bandeau": "peut vider ton compte.",
    "idee": "Besoin en fonds de roulement qui grossit avec les ventes"
+  },
+  {
+   "titre": "+ 2 € sur ton prix :",
+   "bandeau": "ce que ça change en un an.",
+   "idee": "Petite hausse x ventes par mois x 12, à coûts et ventes identiques"
+  },
+  {
+   "titre": "Marge de 50 % ou x 2 ?",
+   "bandeau": "C'est la même chose.",
+   "idee": "Taux de marge et coefficient expliqués avec un achat à 20 € vendu 40 €"
+  },
+  {
+   "titre": "Ton prix de vente",
+   "bandeau": "se mange en 4 parts.",
+   "idee": "Achats, frais fixes, ta paie, réserve : camembert d'une vente de 100 €"
+  },
+  {
+   "titre": "Coût fixe, coût variable :",
+   "bandeau": "lequel t'empêche de dormir ?",
+   "idee": "Mois plein contre mois vide : les uns suivent les ventes, les autres jamais"
+  },
+  {
+   "titre": "Un crédit sur 3 ans",
+   "bandeau": "ou sur 5 ans ?",
+   "idee": "Mensualité plus basse mais coût total plus haut, montants annoncés comme exemple"
+  },
+  {
+   "titre": "Payé en 30 jours,",
+   "bandeau": "payé en 3 jours.",
+   "idee": "Même chiffre d'affaires, comptes en banque très différents"
+  },
+  {
+   "titre": "Vendre plus cher",
+   "bandeau": "à moins de clients.",
+   "idee": "20 clients qui laissent 50 € contre 50 clients qui laissent 20 € : même total, moins de travail"
+  },
+  {
+   "titre": "L'acompte :",
+   "bandeau": "ton client avance avec toi.",
+   "idee": "Qui finance le début du travail avec et sans acompte"
+  },
+  {
+   "titre": "Ton heure à 40 €",
+   "bandeau": "n'est pas ta paie.",
+   "idee": "Heures facturées contre heures travaillées, puis frais à retirer"
+  },
+  {
+   "titre": "Prévoir son mois",
+   "bandeau": "en 3 lignes.",
+   "idee": "Ce que j'ai, ce qui entre, ce qui sort : la prévision de trésorerie la plus simple"
   }
  ],
  "cas_18h30": [

@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><body><script src="../../kit/kit.js"></script><script>
+// Une bascule : la recrue (2 400 €) tombe d'un côté et te catapulte. De l'autre côté, il faut empiler 40 ventes à 60 € pour revenir à l'équilibre.
+const CX=500,CY=1112,IMP=3.95,N=40,pos=i=>({x:-388+(i%8)*37,y:-10-Math.floor(i/8)*29});
+const quand=i=>i<20?7.8+i*.125:14+(i-20)*.125; // début de chute de chaque vente
+const colis=(id,c)=>`<g id=${id}><rect x=-16.5 y=-26 width=33 height=26 rx=5 fill="${c}" stroke="#fff" stroke-width=2.5 /><path d="M0 -26V-15" stroke="#fff" stroke-width=5 /></g>`;
+const perso=(id,c)=>`<g id=${id}><path id=${id}j stroke="${c}" stroke-width=17 stroke-linecap=round fill=none /><path id=${id}b stroke="${c}" stroke-width=14 stroke-linecap=round fill=none /><rect x=-27 y=-104 width=54 height=66 rx=22 fill="${c}"/><circle cy=-130 r=25 fill="${c}"/><g id=${id}y fill="#fff"><circle cx=-8 cy=-133 r=4.5 /><circle cx=8 cy=-133 r=4.5 /></g><path id=${id}m stroke="#fff" stroke-width=4 stroke-linecap=round fill=none /></g>`;
+episode({titre:'Tu recrutes',bandeau:'parce que tu es débordé ?',punch:'Calcule avant d’embaucher.',question:'Tu hésites à recruter ? Parlons-en par mail :',note:'Exemple simplifié, hors taxes. 2 400 € : coût total supposé.',
+html:`<div class="a l" id=l1 style="left:70px;top:574px"></div><div class="a g" id=l2 style="left:70px;top:630px;font-size:50px"></div>
+<svg class=a style="left:0;top:0" width=1080 height=1360 font-family=InterK>
+<ellipse id=om cx=${CX} cy=1212 rx=400 ry=13 fill="#286EFF" opacity=".2"/>
+<g id=pied><path d="M${CX} ${CY+6}L${CX+66} 1208H${CX-66}Z" fill="#1035CB" stroke="#1035CB" stroke-width=10 stroke-linejoin=round /></g>
+<g id=bas><rect x=-420 y=-8 width=840 height=20 rx=10 fill="#02102E"/>
+${Array.from({length:N},(_,i)=>colis('v'+i,i<20?'#1035CB':'#3E92FF')).join('')}
+<g id=rec>${perso('r','#3E92FF')}<rect x=-128 y=-98 width=256 height=90 rx=16 fill="#fff" stroke="#1035CB" stroke-width=5 /><text y=-52 text-anchor=middle font-size=46 font-weight=800 fill="#1035CB">2 400 €</text><text y=-22 text-anchor=middle font-size=26 font-weight=500 fill="#02102E">par mois</text></g></g>
+<circle cx=${CX} cy=${CY+2} r=11 fill="#8FD0FF" id=axe />
+${perso('t','#02102E')}${[0,1,2,3,4,5].map(i=>colis('j'+i,i%2?'#3E92FF':'#1035CB')).join('')}
+<g id=ecl stroke="#3E92FF" stroke-width=8 stroke-linecap=round></g></svg>
+<div class=a id=k1 style="left:70px;top:710px;font-size:84px;font-weight:800;color:#1035CB;transform-origin:0 50%"></div><div class=a id=k2 style="left:70px;top:808px;font-size:42px;font-weight:700;transform-origin:0 50%"></div>
+<div class="a c" id=c1 style="left:70px;top:1244px;color:#1035CB"></div><div class="a c" id=c2 style="left:70px;top:1304px"></div>`,
+init(){W('l1','Un salarié te coûte 2_400_€ par mois.');W('l2','Une vente te laisse 60_€.');W('c1','2_400_€ ÷ 60_€ = 40 ventes par mois');W('c2','en plus, juste pour payer ce poste.');
+ $('ecl').innerHTML=[-60,-30,0,30,60].map(a=>`<path data-a=${a} />`).join('')},
+scene(t){
+ txt('l1',t,2.5,.07);txt('l2',t,5.6,.08);
+ // poids posé : chaque vente compte quand elle touche la planche
+ let nb=0,pq=0;for(let i=0;i<N;i++){const k=P(t,quand(i),.42);if(k>=1)nb++;pq+=out(P(t,quand(i)+.36,.5))}
+ const osc=(s,a,w,d)=>t>s?a*Math.exp(-(t-s)*d)*Math.cos((t-s)*w):0;
+ let A;if(t<IMP)A=-8.5+osc(1.9,0,1,1);else A=8.5*(1-Math.exp(-(t-IMP)*16))-8.5*Math.exp(-(t-IMP)*16)+(t>IMP?Math.sin((t-IMP)*15)*2.6*Math.exp(-(t-IMP)*3.2):0);
+ if(t>=IMP)A=mix(A,0,pq/N);
+ A+=(t>17?Math.sin((t-17)*5)*1.5*Math.exp(-(t-17)*1.2):0)+(t>10.4&&t<14?Math.sin((t-10.4)*3.2)*.7*Math.sin(Math.PI*P(t,10.4,3.6)):0);
+ const ra=A*Math.PI/180,W0=(x,y)=>({x:CX+x*Math.cos(ra)-y*Math.sin(ra),y:CY+x*Math.sin(ra)+y*Math.cos(ra)});
+ const ap=t>1.2?back(P(t,1.2,.5)):0;$('bas').setAttribute('transform',`translate(${CX} ${CY}) rotate(${A}) scale(${Math.max(.001,ap)})`);
+ $('pied').setAttribute('transform',`translate(${CX*(1-ap)} ${1208*(1-ap)}) scale(${Math.max(.001,ap)})`);$('axe').setAttribute('opacity',ap>.9?1:0);$('om').setAttribute('opacity',.2*ap);
+ for(let i=0;i<N;i++){const q=pos(i),s=quand(i),k=P(t,s,.42),g=$('v'+i);g.setAttribute('opacity',cl(k*4));const re=beat(t,s+.42,.2)*7;g.setAttribute('transform',`translate(${q.x} ${q.y-(1-k*k)*(q.y+200)-re}) rotate(${(1-k)*(i%2?35:-35)})`)}
+ // la recrue tombe
+ const kr=P(t,3.45,.5),ry=-(1-kr*kr)*900-beat(t,IMP,.28)*22,rr=$('rec');rr.setAttribute('opacity',kr>0?1:0);rr.setAttribute('transform',`translate(255 ${ry}) scale(${1+beat(t,IMP,.2)*.07} ${1-beat(t,IMP,.2)*.1})`);
+ $('r').setAttribute('transform','translate(0 -72)');$('rj').setAttribute('d','M-11 -44V-14M11 -44V-14');
+ const sal=t>4.6&&t<7?Math.sin((t-4.6)*11)*14:0,ro=io(P(t,17,.4));$('rb').setAttribute('d',`M-22 -88L-50 -62M22 -88L${mix(50,54,P(t,4.4,.3))} ${mix(-62,-128,P(t,4.4,.3)*(1-P(t,6.8,.3))+ro)}`+(sal?`l${sal*.4} -6`:''));$('rm').setAttribute('d','M-8 -121Q0 -112 8 -121');
+ // toi : débordé, puis catapulté, puis en équilibre sur l'axe
+ const kf=P(t,IMP+.03,1.25),dep=W0(-250,-8),d0={x:CX-250,y:CY-8+250*Math.sin(8.5*Math.PI/180)};let x=d0.x,y=d0.y,r=0,s=ap;
+ if(t<IMP+.03){x=dep.x;y=dep.y;r=Math.sin(t*9)*4}else if(kf<1){x=mix(d0.x,CX,kf);y=mix(d0.y,CY-8,kf)-4*kf*(1-kf)*265;r=360*io(kf)}else{x=CX;y=CY-8-beat(t,5.23,.25)*10;r=A*.55+Math.sin(t*4.3)*3*(1-P(t,16.8,.6))}
+ const saut=t>17.1&&t<18.6?Math.abs(Math.sin((t-17.1)*Math.PI*2/1.0))*38*(1-P(t,18.1,.5)):0;y-=saut;
+ $('t').setAttribute('transform',`translate(${x} ${y}) rotate(${r} 0 ${kf>0&&kf<1?-75:0}) scale(${Math.max(.001,s)})`);
+ $('tj').setAttribute('d','M-12 -46L-14 -9M12 -46L14 -9');
+ const fin=P(t,16.9,.3);let g,h;if(t<IMP){g=[-46,-128+Math.sin(t*11)*16];h=[46,-128-Math.sin(t*11)*16]}else{const v=Math.sin(t*6)*16*(1-fin);g=[-58,mix(-84+v,-138,fin)];h=[58,mix(-84-v,-138,fin)]}
+ $('tb').setAttribute('d',`M-22 -90L${g[0]} ${g[1]}M22 -90L${h[0]} ${h[1]}`);$('tm').setAttribute('d',t>16.9?'M-9 -122Q0 -110 9 -122':'M-8 -117Q0 -124 8 -117');
+ // commandes qui débordent : elles jonglent, puis volent en éclats
+ for(let i=0;i<6;i++){const e=$('j'+i),a=t*3.4+i*Math.PI/3,ox=dep.x+Math.cos(a)*92,oy=dep.y-238+Math.sin(a)*48,u=Math.max(0,t-IMP-.03),vx=(i-2.5)*150,px=t<IMP?ox:d0.x+Math.cos(IMP*3.4+i*Math.PI/3)*92+vx*u,py=t<IMP?oy:d0.y-238+Math.sin(IMP*3.4+i*Math.PI/3)*48-520*u+900*u*u;
+  const o=(t>1.6+i*.12?back(P(t,1.6+i*.12,.35)):0);e.setAttribute('transform',`translate(${px} ${py}) rotate(${t<IMP?Math.sin(a)*20:u*400}) scale(${1.25*o})`);e.setAttribute('opacity',o>0?1-P(t,IMP+.45,.35):0)}
+ // éclat à l'impact
+ const kE=P(t,IMP,.45),b=W0(255,0);[...$('ecl').children].forEach(e=>{const a=(+e.dataset.a-90)*Math.PI/180,r1=150+kE*60,r2=r1+34*(1-kE);e.setAttribute('d',`M${b.x+Math.cos(a)*r1} ${b.y-40+Math.sin(a)*r1*.95}L${b.x+Math.cos(a)*r2} ${b.y-40+Math.sin(a)*r2*.95}`)});$('ecl').setAttribute('opacity',kE>0&&kE<1?1-kE:0);
+ // compteur
+ const L=(i,v)=>{if($(i).dataset.v!==v){$(i).dataset.v=v;$(i).textContent=v}};
+ L('k1',`+ ${nb} vente${nb>1?'s':''}`);L('k2',t>10.9&&t<14.3?`Il manque encore ${euro(2400-nb*60)}`:nb>=N?`${euro(2400)} : le poste est payé`:`${euro(nb*60)} sur ${euro(2400)}`);
+ $('k1').style.opacity=$('k2').style.opacity=P(t,7.5,.3);$('k1').style.transform=`scale(${1+beat(t,16.9,.5)*.14})`;$('k2').style.transform=`scale(${1+beat(t,10.9,.45)*.1+beat(t,16.9,.5)*.06})`;
+ txt('c1',t,17.7,.07);txt('c2',t,19.2,.07);
+}});
+</script>
